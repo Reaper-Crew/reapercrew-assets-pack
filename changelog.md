@@ -13,6 +13,7 @@
 - **PLAYER MANAGEMENT:** Radio setup no longer errors for players without a PRC343, PRC148, PRC152 or PRC117F
 - **LOGISTICS:** Calling the respawn vehicle moves its ownership to the server before the driver is spawned. The call is cancelled if the transfer does not complete within 10 seconds
 - **LOGISTICS:** Calling the respawn vehicle while it has a driver replaces that driver with a new one sent to the new position
+- **LOGISTICS:** Respawning players only go into cargo seats of the respawn vehicle, never the driver or turret seats
 
 ### Removed
 

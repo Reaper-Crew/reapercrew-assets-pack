@@ -28,7 +28,10 @@ player addEventHandler ["Respawn", {
 		// Get respawn truck from server
     	_respawn_vehicle = [missionNamespace, "reaperCrew_respawn_vehicle", objNull] call BIS_fnc_getServerVariable;
 		[(format ["Found respawn vehicle: %1", _respawn_vehicle])] call reapercrew_common_fnc_remoteLog;
-		player moveInAny _respawn_vehicle;
+		if ((_respawn_vehicle emptyPositions "Cargo") == 0) exitWith {
+			[(format ["No free cargo seat in respawn vehicle for: %1", (name player)])] call reapercrew_common_fnc_remoteLog;
+		};
+		player moveInCargo _respawn_vehicle;
 	};
 }];
 

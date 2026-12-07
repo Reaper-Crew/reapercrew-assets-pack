@@ -221,7 +221,7 @@ The Respawn Vehicle system provides a mobile FOB capability where players respaw
 ### Features
 
 **Player Respawn:**
-- Players automatically moved into respawn vehicle on death
+- Respawning players are moved into a cargo seat of the respawn vehicle. If no cargo seat is free, they stay at the respawn point
 - 2-second delay after respawn before teleport
 
 **Supply Refresh:**
