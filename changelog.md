@@ -9,6 +9,7 @@
 - **LOGISTICS:** Each vehicle delivery raises the global CBA event `rc_logistics_vehicleSpawned` with `[vehicle, driver]`
 
 ### Changed
+- **AI MECHANICS:** Convoy raises the global CBA event `rc_convoy_contacted` with `[module, vehicles]` once its crew dismount
 - **PLAYER MANAGEMENT:** The PRC148 is tuned to Command Net and the PRC117F to Fire Control Net
 - **PLAYER MANAGEMENT:** The PRC117F takes a push-to-talk key after the PRC343, PRC148 and PRC152; entries beyond the three ACRE keys are dropped
 - **PLAYER MANAGEMENT:** Radio setup no longer errors for players without a PRC343, PRC148, PRC152 or PRC117F
@@ -17,6 +18,7 @@
 - **LOGISTICS:** Respawning players only go into cargo seats of the respawn vehicle, never the driver or turret seats
 
 ### Removed
+- **AI MECHANICS:** Convoy Contact Code attribute. Listen for `rc_convoy_contacted` instead
 
 # Version 6.4
 

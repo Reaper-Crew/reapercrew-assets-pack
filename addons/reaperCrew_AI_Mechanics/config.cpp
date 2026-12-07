@@ -380,14 +380,6 @@ class CfgVehicles
 				control = "Edit";
 				defaultValue = """activateConvoy == true;""";
 			};
-			class ContactCode: Edit {
-				displayName = "Contact Condition";
-				property = "ContactCode";
-				typeName = "STRING";
-				tooltip = "Code executed when the convoy is hit";
-				control = "Edit";
-				defaultValue = """true""";
-			};
 		};
 	};
 	class reaperCrew_moduleSurrenderArea: reaperCrew_module_ai_mechanics_base

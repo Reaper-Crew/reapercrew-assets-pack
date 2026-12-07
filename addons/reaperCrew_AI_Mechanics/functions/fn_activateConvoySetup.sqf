@@ -33,9 +33,6 @@ call compile _convoyContactConditionDeclaration;
 _convoyContactConditionCheck = format ["%1 == true", _convoyContactConditionVariableName];
 _convoyContactConditionCheckCode = compile _convoyContactConditionCheck;
 
-_convoyContactRuntime = _triggerObject getVariable ["ContactCode","true"];
-_convoyContactRuntimeCode = compile _convoyContactRuntime;
-
 _preserveWreckage = true;
 
 // Collect all synchronised vehicles and their crew
@@ -132,8 +129,8 @@ waitUntil { sleep 1; call _convoyContactConditionCheckCode };
 	sleep 1;
 } forEach _allConvoyVehicles;
 
-// Run any custom contact code from the module
-call _convoyContactRuntimeCode;
+// Notify mission scripts that the convoy has been contacted
+["rc_convoy_contacted", [_triggerObject, _allConvoyVehicles]] call CBA_fnc_globalEvent;
 
 // Collect all unique groups from convoy units
 _allConvoyGroups = [];

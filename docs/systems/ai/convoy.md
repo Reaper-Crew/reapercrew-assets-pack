@@ -34,7 +34,6 @@ The Convoy module creates a convoy system where vehicles maintain proper spacing
 | Behaviour | `reaperCrew_moduleAwesomeConvoy_behaviourConv` | Combo | pushThroughContact | Contact response behaviour |
 | Debug Visualization | `reaperCrew_moduleAwesomeConvoy_debug` | Checkbox | false | Show path visualization |
 | Activation Code | `ActivationCode` | String | `activateConvoy == true;` | Condition to start convoy |
-| Contact Code | `ContactCode` | String | `"true"` | Code executed on contact |
 
 ## Speed Modes
 
@@ -66,7 +65,7 @@ The Convoy module creates a convoy system where vehicles maintain proper spacing
 4. Gunners remain in vehicles
 
 **Post-Contact Phase:**
-1. Custom contact code executes
+1. The global CBA event `rc_convoy_contacted` is raised with `[module, vehicles]`
 2. After 2 minutes, groups execute LAMBS task rush, staggered 30 seconds apart, to simulate the enemy retaking the initiative
 3. After 30 minutes, vehicles added to garbage collection
 
@@ -80,9 +79,11 @@ activateConvoy = true;
 
 **Custom Contact Response:**
 ```sqf
-// In the "Contact Code" field:
-hint "Convoy under attack!";
-["ConvoyAmbushed", []] call CBA_fnc_globalEvent;
+// In init.sqf
+["rc_convoy_contacted", {
+    params ["_module", "_vehicles"];
+    hint "Convoy under attack!";
+}] call CBA_fnc_addEventHandler;
 ```
 
 **Trigger-Based Activation:**
@@ -98,7 +99,7 @@ triggerActivated convoyStartTrigger
 3. Sync vehicles to module (order matters - first synced = lead)
 4. Set activation to a variable: `convoyStart`
 5. Place a trigger near ambush point that sets: `convoyStart = true;`
-6. Configure contact code for mission-specific responses
+6. Listen for `rc_convoy_contacted` for mission-specific responses
 
 ## Tips
 
