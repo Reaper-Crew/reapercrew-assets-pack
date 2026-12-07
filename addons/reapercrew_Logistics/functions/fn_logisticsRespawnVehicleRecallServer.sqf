@@ -4,6 +4,17 @@ params ["_deliveryPoint"];
 _respawn_vehicle = [missionNamespace, "reaperCrew_respawn_vehicle", objNull] call BIS_fnc_getServerVariable;
 [(format ["Found respawn vehicle: %1", _respawn_vehicle])] call reapercrew_common_fnc_remoteLog;
 
+// Transfer the vehicle to the server before taking control of it
+if !(local _respawn_vehicle) then {
+	[(format ["Transferring respawn vehicle from owner %1 to server", owner _respawn_vehicle])] call reapercrew_common_fnc_remoteLog;
+	_respawn_vehicle setOwner clientOwner;
+	private _timeout = time + 10;
+	waitUntil {sleep 0.1; local _respawn_vehicle || {time > _timeout}};
+};
+if !(local _respawn_vehicle) exitWith {
+	[(format ["Respawn vehicle still owned by %1, recall aborted", owner _respawn_vehicle])] call reapercrew_common_fnc_remoteLog;
+};
+
 // Create Driver
 _spawnedGroup = [[0,0,0], civilian, ["C_Man_casual_1_F"], [],[],[],[],[],180] call BIS_fnc_spawnGroup;
 // The driver is deleted at the delivery waypoint, so auto-delete the group once it empties
