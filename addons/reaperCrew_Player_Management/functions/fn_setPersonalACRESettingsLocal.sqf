@@ -74,10 +74,16 @@ _groupChannelMap set ["Ugly-1", 23];
 _groupChannelMap set ["Ugly-2", 24];
 _groupChannelMap set ["Ugly-3", 25];
 
-// Set PRR channel based on group
-private _personalRadio = ["ACRE_PRC343"] call acre_api_fnc_getRadioByType;
+// Returns the player's radio ID of the given type, or "" if they have none.
+// acre_api_fnc_getRadioByType returns nil when no radio matches
+private _fnc_getRadio = {
+	private _radioId = [_this] call acre_api_fnc_getRadioByType;
+	if (isNil "_radioId") then {""} else {_radioId}
+};
 
-// acre_api_fnc_getRadioByType returns "" if the player has no radio of that type
+// Set PRR channel based on group
+private _personalRadio = "ACRE_PRC343" call _fnc_getRadio;
+
 if (_personalRadio != "") then {
 	private _groupName = groupId (group player);
 	private _channel = _groupChannelMap getOrDefault [_groupName, -1];
@@ -87,9 +93,9 @@ if (_personalRadio != "") then {
 };
 
 // Tune the net radios: 148 Command Net, 152 Logistics Net, 117F Fire Control Net
-private _interteamRadio = ["ACRE_PRC148"] call acre_api_fnc_getRadioByType;
-private _longRangeRadio = ["ACRE_PRC152"] call acre_api_fnc_getRadioByType;
-private _fireControlRadio = ["ACRE_PRC117F"] call acre_api_fnc_getRadioByType;
+private _interteamRadio = "ACRE_PRC148" call _fnc_getRadio;
+private _longRangeRadio = "ACRE_PRC152" call _fnc_getRadio;
+private _fireControlRadio = "ACRE_PRC117F" call _fnc_getRadio;
 
 if (_interteamRadio != "") then {
 	[_interteamRadio, 1] call acre_api_fnc_setRadioChannel;
