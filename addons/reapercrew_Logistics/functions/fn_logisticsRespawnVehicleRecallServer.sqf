@@ -15,15 +15,21 @@ if !(local _respawn_vehicle) exitWith {
 	[(format ["Respawn vehicle still owned by %1, recall aborted", owner _respawn_vehicle])] call reapercrew_common_fnc_remoteLog;
 };
 
+// Remove any existing driver
+_driver = driver _respawn_vehicle;
+if (!isNull _driver) then {
+	[(format ["Removing existing driver: %1", _driver])] call reapercrew_common_fnc_remoteLog;
+	_respawn_vehicle deleteVehicleCrew _driver;
+};
+
 // Create Driver
 _spawnedGroup = [[0,0,0], civilian, ["C_Man_casual_1_F"], [],[],[],[],[],180] call BIS_fnc_spawnGroup;
 // The driver is deleted at the delivery waypoint, so auto-delete the group once it empties
 _spawnedGroup deleteGroupWhenEmpty true;
 _spawnedGroup allowFleeing 0;
-
 _spawnedGroup setBehaviour "CARELESS";
+
 {
-	
 	_x disableAI "FSM";
 	_x disableAI "AUTOTARGET";
 	_x disableAI "AUTOCOMBAT";
@@ -46,8 +52,7 @@ _spawnedGroup setBehaviour "CARELESS";
 	_x linkItem "ItemMap";
 	_x linkItem "ItemCompass";
 	_x linkItem "ItemWatch";
-	_x linkItem "ItemGPS";	
-
+	_x linkItem "ItemGPS";
 } forEach units _spawnedGroup;
 
 _waypoint = _spawnedGroup addWaypoint [_deliveryPoint, -1];
