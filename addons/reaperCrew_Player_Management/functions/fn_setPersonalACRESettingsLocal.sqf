@@ -86,21 +86,32 @@ if (_personalRadio != "") then {
 	};
 };
 
-// Configure multi-PTT based on available radios
+// Tune the net radios: 148 Command Net, 152 Logistics Net, 117F Fire Control Net
 private _interteamRadio = ["ACRE_PRC148"] call acre_api_fnc_getRadioByType;
 private _longRangeRadio = ["ACRE_PRC152"] call acre_api_fnc_getRadioByType;
+private _fireControlRadio = ["ACRE_PRC117F"] call acre_api_fnc_getRadioByType;
 
-// Build PTT assignment from whichever radios the player actually has
+if (_interteamRadio != "") then {
+	[_interteamRadio, 1] call acre_api_fnc_setRadioChannel;
+};
+if (_longRangeRadio != "") then {
+	[_longRangeRadio, 2] call acre_api_fnc_setRadioChannel;
+};
+if (_fireControlRadio != "") then {
+	[_fireControlRadio, 3] call acre_api_fnc_setRadioChannel;
+};
+
+// Build PTT assignment in order from whichever radios the player actually has
 private _pttRadios = [];
 if (_personalRadio != "") then { _pttRadios pushBack _personalRadio; };
 if (_interteamRadio != "") then { _pttRadios pushBack _interteamRadio; };
 if (_longRangeRadio != "") then { _pttRadios pushBack _longRangeRadio; };
+if (_fireControlRadio != "") then { _pttRadios pushBack _fireControlRadio; };
+
+// ACRE has three multi-PTT keys
+_pttRadios resize ((count _pttRadios) min 3);
 
 if (count _pttRadios > 1) then {
-	[_pttRadios] call acre_api_fnc_setMultiPushToTalkAssignment;
-};
-
-// Set long-range to channel 2 if present
-if (_longRangeRadio != "") then {
-	[_longRangeRadio, 2] call acre_api_fnc_setRadioChannel;
+	private _assigned = [_pttRadios] call acre_api_fnc_setMultiPushToTalkAssignment;
+	[format ["PTT assignment %1: %2", _assigned, _pttRadios]] call reapercrew_common_fnc_remoteLog;
 };

@@ -136,6 +136,15 @@ The server or mission value applies to all clients, including players who join i
 | 3 | Fire Control Net |
 | 4 | Operations Room |
 
+**Radio Tuning:**
+
+| Radio | Use | Net |
+|-------|-----|-----|
+| PRC343 | Unit short range | Group channel (table below) |
+| PRC148 | Platoon comms | Command Net |
+| PRC152 | Air to ground | Logistics Net |
+| PRC117F | Fire support | Fire Control Net |
+
 **Personal Radio (PRC343) Channel Assignment:**
 
 Group-based automatic channel selection:
@@ -181,13 +190,15 @@ rebuilt whenever this table changes.
 
 **Multi-PTT Configuration:**
 
-The system automatically configures Push-To-Talk based on available radios:
+Push-To-Talk keys are assigned in the order PRC343, PRC148, PRC152, PRC117F, using the radios the player carries. A radio the player does not carry is skipped and later radios move up a key. ACRE has three multi-PTT keys, so a fourth radio gets no key but is still tuned to its net.
 
-| Radio Setup | Multi-PTT Assignment |
-|-------------|---------------------|
-| Team radio only | [Personal, Team] |
-| Team + Long-range | [Personal, Team, Long-range] |
-| Long-range only (pilots) | [Personal, Long-range] |
+| Radios carried | PTT1 | PTT2 | PTT3 |
+|----------------|------|------|------|
+| 343, 148 | 343 | 148 | |
+| 343, 148, 152 | 343 | 148 | 152 |
+| 343, 148, 117F | 343 | 148 | 117F |
+| 343, 152 (pilots) | 343 | 152 | |
+| 343, 148, 152, 117F | 343 | 148 | 152 |
 
 ---
 

@@ -7,6 +7,8 @@
 - **PLAYER MANAGEMENT:** `reaperCrew_radioSetup_disabled` setting turning off all Reaper Crew radio setup
 
 ### Changed
+- **PLAYER MANAGEMENT:** The PRC148 is tuned to Command Net and the PRC117F to Fire Control Net
+- **PLAYER MANAGEMENT:** The PRC117F takes a push-to-talk key after the PRC343, PRC148 and PRC152; entries beyond the three ACRE keys are dropped
 
 ### Removed
 
