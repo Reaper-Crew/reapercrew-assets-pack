@@ -234,6 +234,7 @@ The Respawn Vehicle system provides a mobile FOB capability where players respaw
 - ACE Self-Interact > Call HQ Vehicle
 - AI driver delivers vehicle to selected map location, then driver and its temporary group are removed
 - Calling the vehicle while it has a driver replaces that driver with a new one
+- Each recall raises the global CBA event `rc_respawnVehicle_recalled` with `[vehicle, driver]`
 - The server takes ownership of the vehicle first. If this fails within 10 seconds, for example because a player is driving, the recall is cancelled
 
 ### CBA Settings

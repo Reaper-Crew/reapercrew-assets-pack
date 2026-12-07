@@ -5,6 +5,7 @@
 ### Added
 - **REINFORCEMENTS:** Streamer module (`reaperCrew_moduleReinforcementsStreamer`): once players enter its area it spawns a set number of individual infantry, one group each, at a set interval, and sends them to rush players. The module and its trigger delete themselves after the last unit spawns. Rush can be disabled, and code can be run on each unit
 - **PLAYER MANAGEMENT:** `reaperCrew_radioSetup_disabled` setting turning off all Reaper Crew radio setup
+- **LOGISTICS:** Recalling the respawn vehicle raises the global CBA event `rc_respawnVehicle_recalled` with `[vehicle, driver]`
 
 ### Changed
 - **PLAYER MANAGEMENT:** The PRC148 is tuned to Command Net and the PRC117F to Fire Control Net
