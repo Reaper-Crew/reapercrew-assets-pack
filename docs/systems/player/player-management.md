@@ -119,6 +119,14 @@ These systems run automatically when the addon loads (postInit):
 
 Automatically configures ACRE radio preset channels on mission start.
 
+**CBA Setting:**
+
+| Setting | Variable | Default | Description |
+|---------|----------|---------|-------------|
+| Disable Radio Setup | `reaperCrew_radioSetup_disabled` | false | Stops all Reaper Crew radio configuration (channel names, radio tuning and push-to-talk keys) so another framework can manage radios |
+
+The server or mission value applies to all clients, including players who join in progress.
+
 **Global Channel Names (PRC148, PRC152, PRC117F):**
 
 | Channel | Name |

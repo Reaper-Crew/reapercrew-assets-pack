@@ -5,3 +5,12 @@
 	["Reaper Crew - Player Management", "NVG"],
 	true
 ] call cba_settings_fnc_init;
+
+[
+	"reaperCrew_radioSetup_disabled",
+	"CHECKBOX",
+	["Disable Radio Setup", "Stops Reaper Crew configuring radio presets, channels and PTT keys, so another framework can"],
+	["Reaper Crew - Player Management", "Radio"],
+	false,
+	1
+] call cba_settings_fnc_init;

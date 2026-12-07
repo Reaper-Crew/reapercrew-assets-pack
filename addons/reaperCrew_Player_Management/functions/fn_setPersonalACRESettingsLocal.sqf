@@ -17,6 +17,12 @@
 
 if (!hasInterface) exitWith {};
 
+waitUntil {missionNamespace getVariable ["cba_settings_ready", false]};
+
+if (reaperCrew_radioSetup_disabled) exitWith {
+	["Radio setup disabled by setting, skipping client ACRE configuration"] call reapercrew_common_fnc_remoteLog;
+};
+
 // Wait for ACRE to finish initialising
 sleep 15;
 

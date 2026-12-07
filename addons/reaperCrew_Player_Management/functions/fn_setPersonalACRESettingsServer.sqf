@@ -17,7 +17,13 @@
 
 // Only run this on a server
 if (isServer) then {
-	["Starting JIP ACRE auto-configuration"] call reapercrew_common_fnc_remoteLog;
-	[] remoteExec ["reapercrew_player_management_fnc_setPersonalACRESettingsLocal", 0, true];
+	[{missionNamespace getVariable ["cba_settings_ready", false]}, {
+		if (reaperCrew_radioSetup_disabled) exitWith {
+			["Radio setup disabled by setting, skipping JIP ACRE auto-configuration"] call reapercrew_common_fnc_remoteLog;
+		};
+
+		["Starting JIP ACRE auto-configuration"] call reapercrew_common_fnc_remoteLog;
+		[] remoteExec ["reapercrew_player_management_fnc_setPersonalACRESettingsLocal", 0, true];
+	}] call CBA_fnc_waitUntilAndExecute;
 };
 
