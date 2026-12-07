@@ -150,6 +150,7 @@ Place this module to mark where delivery vehicles will spawn.
 - **Damage Immunity:** Vehicle is invulnerable during transit (prevents AI collision damage)
 - **Driver:** Civilian AI with careless behaviour, deleted on arrival; its temporary group is automatically removed once empty, so repeated deliveries do not accumulate empty groups
 - **Important:** Wait for full waypoint completion before taking vehicle
+- **Event:** Each delivery raises the global CBA event `rc_logistics_vehicleSpawned` with `[vehicle, driver]` once the driver has its waypoint
 
 ### CBA Settings
 

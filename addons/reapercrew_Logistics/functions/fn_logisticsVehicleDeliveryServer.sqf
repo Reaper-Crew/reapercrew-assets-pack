@@ -58,3 +58,5 @@ _onDriverCreated = missionNamespace getVariable ["reaperCrew_vehicleDelivery_onD
 _waypoint = _spawnedGroup addWaypoint [_deliveryPoint, -1];
 _waypoint setWaypointStatements ["true", "(vehicle this) engineOn false; (vehicle this) allowDamage true; {deleteVehicle _x} forEach thisList"];
 _waypoint setWaypointTimeout [5, 7.5, 10];
+
+["rc_logistics_vehicleSpawned", [_createdVehicle, driver _createdVehicle]] call CBA_fnc_globalEvent;
