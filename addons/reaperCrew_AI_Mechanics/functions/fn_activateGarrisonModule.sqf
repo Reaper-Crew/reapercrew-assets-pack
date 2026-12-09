@@ -105,7 +105,8 @@ _totalUnits = 0;
 		_posCount = _remaining;
 	};
 
-	_buildingGroups pushBack _spacedPositions;
+	// ASL so the headless client does not reinterpret heights against its own terrain
+	_buildingGroups pushBack (_spacedPositions apply {AGLToASL _x});
 	_totalUnits = _totalUnits + _posCount;
 
 	// Stop if we've hit the global cap

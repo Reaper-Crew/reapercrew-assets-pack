@@ -4,7 +4,7 @@
 *
 * Arguments:
 * 0: Centre Position <ARRAY>
-* 1: Building Positions <ARRAY> - Positions within a single building
+* 1: Building Positions <ARRAY> - ASL positions within a single building
 * 2: Troop Arrays <ARRAY> - Array of [classnames, skill] pairs
 * 3: Code to run on spawn <STRING>
 * 4: Side of the spawned group <SIDE>
@@ -52,7 +52,7 @@ _spawnUnitsArray = units _spawnedGroup;
 	// Set on the server so the server stops treating this unit as an activator that wakes other groups
 	[_x, false] remoteExec ["triggerDynamicSimulation", 2];
 	[_x, "ACE_NoVoice"] remoteExec ["setSpeaker", 0, _x];
-	_x setPos (_buildingPositions select _forEachIndex);
+	_x setPosASL (_buildingPositions select _forEachIndex);
 } forEach _spawnUnitsArray;
 
 // Run extra code
