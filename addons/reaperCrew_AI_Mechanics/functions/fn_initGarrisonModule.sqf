@@ -24,7 +24,6 @@ if (!isServer) exitWith {["Server checked failed - Not running garrison init"] c
 // Get logic variables
 _maxCount = _logic getVariable ["maxCount",50];
 _logicArea = _logic getVariable ["objectarea", [50, 50, 0, false, -1]];
-_logicArea2D = [getPos _logic, _logicArea select 0, _logicArea select 1];
 _useRegularTroops = _logic getVariable ["regularTroops",true];
 _useEliteTroops = _logic getVariable ["eliteTroops",false];
 _useSpecialForces = _logic getVariable ["specialTroops",false];

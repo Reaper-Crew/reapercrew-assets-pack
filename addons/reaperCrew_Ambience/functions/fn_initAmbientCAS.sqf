@@ -36,7 +36,7 @@ private _logicArea = _logic getVariable ["objectarea", [500, 500, 0, false, -1]]
 
 // Create trigger matching the module's area
 private _activationTrigger = createTrigger ["EmptyDetector", getPos _logic, false];
-_activationTrigger setTriggerArea [_logicArea select 0, _logicArea select 1, 0, false, -1];
+_activationTrigger setTriggerArea [_logicArea select 0, _logicArea select 1, _logicArea select 2, _logicArea select 3, -1];
 _activationTrigger setTriggerActivation ["ANYPLAYER", "PRESENT", true];
 _activationTrigger setTriggerInterval 5;
 

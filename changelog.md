@@ -14,6 +14,8 @@
 - **AI MECHANICS:** Garrison units no longer spawn in the air on deformed terrain
 - **AI MECHANICS:** Convoy raises the global CBA event `rc_convoy_contacted` with `[module, vehicles]` once its crew dismount
 - **AI MECHANICS:** Suppress Position and Surrender Area honour the rotation, shape and height of the area drawn in Eden. Previously their height limit was set to the module's rotation in degrees
+- **REINFORCEMENTS:** Foot Mobile, Motorised, Helicopter, Marine, Marauding Vehicles and Marauding Aircraft modules honour the rotation and shape of the area drawn in Eden
+- **AMBIENCE:** Ambient CAS honours the rotation and shape of the area drawn in Eden
 - **PLAYER MANAGEMENT:** The PRC148 is tuned to Command Net and the PRC117F to Fire Control Net
 - **PLAYER MANAGEMENT:** The PRC117F takes a push-to-talk key after the PRC343, PRC148 and PRC152; entries beyond the three ACRE keys are dropped
 - **PLAYER MANAGEMENT:** Radio setup no longer errors for players without a PRC343, PRC148, PRC152 or PRC117F

@@ -38,7 +38,6 @@ _additionalCondition = _logic getVariable ["additionalCondition",true];
 _deliveryMode = _logic getVariable ["deliveryMode","LAND"];
 
 _logicArea = _logic getVariable ["objectarea", [50, 50, 0, false, -1]];
-_logicArea2D = [getPos _logic, _logicArea select 0, _logicArea select 1];
 
 // Build array of available squads
 _troopsArrays = [];
@@ -54,7 +53,7 @@ if (_useSpecialForces) then {
 
 // Create a trigger
 _activationTrigger = createTrigger ["EmptyDetector", (getPos _logic), false];
-_activationTrigger setTriggerArea [_logicArea select 0, _logicArea select 1, 0, false, -1];
+_activationTrigger setTriggerArea [_logicArea select 0, _logicArea select 1, _logicArea select 2, _logicArea select 3, -1];
 _activationTrigger setTriggerActivation ["ANYPLAYER", "PRESENT", true];
 _activationTrigger setTriggerInterval 5;
 
