@@ -40,7 +40,7 @@ if (_syncedUnits isEqualTo []) exitWith {
 
 // Create a trigger matching the module's area (non-repeating, surrender is one-shot)
 _activationTrigger = createTrigger ["EmptyDetector", (getPos _logic), false];
-_activationTrigger setTriggerArea [_logicArea select 0, _logicArea select 1, 0, false, _logicArea select 2];
+_activationTrigger setTriggerArea [_logicArea select 0, _logicArea select 1, _logicArea select 2, _logicArea select 3, _logicArea select 4];
 _activationTrigger setTriggerActivation ["ANYPLAYER", "PRESENT", false];
 
 // Trigger fires when players on foot are present and additional condition is met
