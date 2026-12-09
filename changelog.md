@@ -15,6 +15,7 @@
 - **AI MECHANICS:** Convoy raises the global CBA event `rc_convoy_contacted` with `[module, vehicles]` once its crew dismount
 - **AI MECHANICS:** Suppress Position and Surrender Area honour the rotation, shape and height of the area drawn in Eden. Previously their height limit was set to the module's rotation in degrees
 - **REINFORCEMENTS:** Foot Mobile, Motorised, Helicopter, Marine, Marauding Vehicles and Marauding Aircraft modules honour the rotation and shape of the area drawn in Eden
+- **REINFORCEMENTS:** Spawnpoint outer zones honour the size, rotation and shape of the area drawn in Eden. The inner zone is capped at the outer zone's shorter side, and debug markers show the outer zone as drawn. Foot Mobile infantry rush across the outer zone's longer side
 - **AMBIENCE:** Ambient CAS honours the rotation and shape of the area drawn in Eden
 - **PLAYER MANAGEMENT:** The PRC148 is tuned to Command Net and the PRC117F to Fire Control Net
 - **PLAYER MANAGEMENT:** The PRC117F takes a push-to-talk key after the PRC343, PRC148 and PRC152; entries beyond the three ACRE keys are dropped

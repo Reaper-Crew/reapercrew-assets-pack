@@ -8,7 +8,7 @@
  * Arguments:
  * 0: _logic        <OBJECT> - Spawnpoint module logic object
  * 1: _arrayName    <STRING> - Global active-trigger array name (e.g. "activeInfantryTriggers")
- * 2: _defaultOuter <NUMBER> - Outer radius used when the module has no drawn area
+ * 2: _defaultOuter <NUMBER> - Outer radius used when the module has no drawn area (a circle)
  * 3: _defaultInner <NUMBER> - Inner radius used when the module has no innerZone set
  * 4: _typeLabel    <STRING> - Human readable spawnpoint type, used for logs and debug markers
  * 5: _varPrefix    <STRING> - Trigger variable name prefix, for readable names in the debug logs
@@ -34,10 +34,13 @@ while {isNil _arrayName} do {
 
 // Outer zone from the drawn module area, falling back to the per-type default
 _logicArea = _logic getVariable ["objectarea", []];
-_outerRadius = if (_logicArea isEqualTo [] || {(_logicArea select 0) <= 0}) then { _defaultOuter } else { _logicArea select 0 };
+if (_logicArea isEqualTo [] || {(_logicArea select 0) <= 0}) then {
+	_logicArea = [_defaultOuter, _defaultOuter, 0, false, -1];
+};
+_outerArea = [_logicArea select 0, _logicArea select 1, _logicArea select 2, _logicArea select 3];
 
-// Inner zone (metres), clamped so it never exceeds the outer zone
-_innerRadius = (_logic getVariable ["innerZone", _defaultInner]) min _outerRadius;
+// Inner zone (metres), clamped so it never exceeds the outer zone's shorter axis
+_innerRadius = (_logic getVariable ["innerZone", _defaultInner]) min ((_outerArea select 0) min (_outerArea select 1));
 _capturable = _logic getVariable ["capturable", false];
 
 // Condition: player present + touching ground + additionalCondition
@@ -55,7 +58,7 @@ _triggerCondition = format [
 _outerZone = createTrigger ["EmptyDetector", position _logic, false];
 _outerZone setVariable ["innerRadius", _innerRadius];
 _outerZone setVariable ["moduleLogic", _logic];
-_outerZone setTriggerArea [_outerRadius, _outerRadius, 0, false, -1];
+_outerZone setTriggerArea (_outerArea + [-1]);
 _outerZone setTriggerActivation ["ANYPLAYER", "PRESENT", true];
 _outerZone setTriggerStatements [
 	_triggerCondition,
@@ -67,7 +70,7 @@ _outerZone setTriggerInterval 30;
 // The grid plus a random integer keeps multiple spawnpoints in the same grid distinct.
 _outerZone setVehicleVarName (format ["%1_%2_%3", _varPrefix, mapGridPosition _logic, [10, 99] call BIS_fnc_randomInt]);
 
-[format ["%1 trigger condition is: %2 (outer %3m, inner %4m)", _typeLabel, _triggerCondition, _outerRadius, _innerRadius]] call reapercrew_common_fnc_remoteLog;
+[format ["%1 trigger condition is: %2 (outer %3, inner %4m)", _typeLabel, _triggerCondition, _outerArea, _innerRadius]] call reapercrew_common_fnc_remoteLog;
 
 // Associate the created trigger with the module that created it
 _logic setVariable ["spawnpointTrigger", _outerZone, false];
@@ -89,7 +92,7 @@ if (_capturable) then {
 
 // Debug markers - only when enabled on this spawnpoint
 if (_logic getVariable ["debugMarkers", false]) then {
-	[_logic, _outerRadius, _innerRadius, _typeLabel] call reapercrew_reinforcements_fnc_createSpawnpointDebugMarkers;
+	[_logic, _outerArea, _innerRadius, _typeLabel] call reapercrew_reinforcements_fnc_createSpawnpointDebugMarkers;
 };
 
 // Return the trigger so the caller can perform its own type-specific follow-up

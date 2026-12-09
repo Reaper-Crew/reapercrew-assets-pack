@@ -64,8 +64,8 @@ while {isNil "activeInfantryTriggers"} do {
 
 			_randomSpawn = selectRandom _availableSpawnpoints;
 
-			// Rush radius matches the spawnpoint's outer zone so AI reach players even when the zone is enlarged
-			_rushRadius = (triggerArea _randomSpawn) select 0;
+			// Rush radius matches the outer zone's longer side so AI reach players even when the zone is enlarged
+			_rushRadius = ((triggerArea _randomSpawn) select 0) max ((triggerArea _randomSpawn) select 1);
 
 			[[getPos _randomSpawn, _squadArray, _squadSkill, _rushMode, _codeOnSpawnGroup, _moduleObject, _rushRadius], "reapercrew_reinforcements_fnc_spawnHeadlessInfantry"] call reapercrew_common_fnc_executeDistributed;
 

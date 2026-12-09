@@ -17,8 +17,8 @@ Part of the [Reinforcements System](reinforcements-system.md).
 
 Each spawnpoint has two concentric zones:
 
-- **Outer zone** - the activation radius. Players within it can trigger reinforcements. The outer zone is taken from the module's drawn area, so you can resize and reshape it in Eden; the values above are the default sizes used when the area is left untouched.
-- **Inner zone** - an exclusion radius around the spawnpoint. The spawnpoint will not activate while a player is inside it, so AI never spawn on top of players.
+- **Outer zone** - the activation area. Players within it can trigger reinforcements. The outer zone matches the module's area as drawn in Eden, including shape and rotation; the values above are the default radii used when the area is left untouched.
+- **Inner zone** - an exclusion radius around the spawnpoint. The spawnpoint will not activate while a player is inside it, so AI never spawn on top of players. It is capped at the outer zone's shorter side.
 
 ## Activation Conditions
 

@@ -19,7 +19,7 @@ This module uses the [common infantry module attributes](reinforcements-system.m
 ## Behaviour
 
 1. Spawns infantry group at available spawnpoint
-2. Group immediately executes LAMBS `taskRush` with a radius matching the spawnpoint's outer zone, so the rush always covers the ground between the spawnpoint and the players who activated it
+2. Group immediately executes LAMBS `taskRush` with a radius matching the longer side of the spawnpoint's outer zone, so the rush always covers the ground between the spawnpoint and the players who activated it
 3. No waypoints - direct engagement
 
 ## Setup
