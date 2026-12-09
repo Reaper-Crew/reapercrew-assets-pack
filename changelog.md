@@ -8,6 +8,7 @@
 - **LOGISTICS:** Recalling the respawn vehicle raises the global CBA event `rc_respawnVehicle_recalled` with `[vehicle, driver]`
 - **LOGISTICS:** Each vehicle delivery raises the global CBA event `rc_logistics_vehicleSpawned` with `[vehicle, driver]`
 - **SIMPLE OBJECTS:** Simple object version of `Land_Mil_WallBig_4m_F` (`RC_Land_Mil_WallBig_4m_F`) under Fortifications (Generic)
+- **MISSION OBJECTS:** Server rack block: eight 42U racks in two back-to-back rows of four, under Reaper Crew > Furniture in the editor
 
 ### Changed
 - **AI MECHANICS:** Garrison units no longer spawn in the air on deformed terrain
