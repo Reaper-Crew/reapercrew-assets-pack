@@ -7,6 +7,7 @@
 - **PLAYER MANAGEMENT:** `reaperCrew_radioSetup_disabled` setting turning off all Reaper Crew radio setup
 - **LOGISTICS:** Recalling the respawn vehicle raises the global CBA event `rc_respawnVehicle_recalled` with `[vehicle, driver]`
 - **LOGISTICS:** Each vehicle delivery raises the global CBA event `rc_logistics_vehicleSpawned` with `[vehicle, driver]`
+- **SIMPLE OBJECTS:** Simple object version of `Land_Mil_WallBig_4m_F` (`RC_Land_Mil_WallBig_4m_F`) under Fortifications (Generic)
 
 ### Changed
 - **AI MECHANICS:** Convoy raises the global CBA event `rc_convoy_contacted` with `[module, vehicles]` once its crew dismount
