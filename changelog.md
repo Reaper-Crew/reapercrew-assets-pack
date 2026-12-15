@@ -3,26 +3,27 @@
 # Version 6.4.1
 
 ### Added
-- **REINFORCEMENTS:** Streamer module (`reaperCrew_moduleReinforcementsStreamer`): once players enter its area it spawns a set number of individual infantry, one group each, at a set interval, and sends them to rush players. The module and its trigger delete themselves after the last unit spawns. Rush can be disabled, and code can be run on each unit
-- **PLAYER MANAGEMENT:** `reaperCrew_radioSetup_disabled` setting turning off all Reaper Crew radio setup
+- **REINFORCEMENTS:** Streamer module (`reaperCrew_moduleReinforcementsStreamer`): when players enter its area it spawns a set number of infantry at a set interval, each in their own group, and sends them to rush players. Once the last unit spawns, the module and its trigger delete themselves. Rush can be disabled, and code can be run on each unit
+- **PLAYER MANAGEMENT:** `reaperCrew_radioSetup_disabled` setting that turns off all Reaper Crew radio setup
 - **LOGISTICS:** Recalling the respawn vehicle raises the global CBA event `rc_respawnVehicle_recalled` with `[vehicle, driver]`
 - **LOGISTICS:** Each vehicle delivery raises the global CBA event `rc_logistics_vehicleSpawned` with `[vehicle, driver]`
 - **SIMPLE OBJECTS:** Simple object version of `Land_Mil_WallBig_4m_F` (`RC_Land_Mil_WallBig_4m_F`) under Fortifications (Generic)
 - **MISSION OBJECTS:** Server rack block: eight 42U racks in two back-to-back rows of four, under Reaper Crew > Furniture in the editor
+- **BUILDINGS:** BR90 No. 10 Bridge (26 m), under Reaper Crew > Engineering in the editor
 
 ### Changed
 - **AI MECHANICS:** Garrison units no longer spawn in the air on deformed terrain
 - **AI MECHANICS:** Convoy raises the global CBA event `rc_convoy_contacted` with `[module, vehicles]` once its crew dismount
-- **AI MECHANICS:** Suppress Position and Surrender Area honour the rotation, shape and height of the area drawn in Eden. Previously their height limit was set to the module's rotation in degrees
+- **AI MECHANICS:** Suppress Position and Surrender Area honour the rotation, shape and height of the area drawn in Eden. This fixes their height limit being set to the module's rotation in degrees
 - **REINFORCEMENTS:** Foot Mobile, Motorised, Helicopter, Marine, Marauding Vehicles and Marauding Aircraft modules honour the rotation and shape of the area drawn in Eden
 - **REINFORCEMENTS:** Spawnpoint outer zones honour the size, rotation and shape of the area drawn in Eden. The inner zone is capped at the outer zone's shorter side, and debug markers show the outer zone as drawn. Foot Mobile infantry rush across the outer zone's longer side
 - **AMBIENCE:** Ambient CAS honours the rotation and shape of the area drawn in Eden
 - **PLAYER MANAGEMENT:** The PRC148 is tuned to Command Net and the PRC117F to Fire Control Net
 - **PLAYER MANAGEMENT:** The PRC117F takes a push-to-talk key after the PRC343, PRC148 and PRC152; entries beyond the three ACRE keys are dropped
 - **PLAYER MANAGEMENT:** Radio setup no longer errors for players without a PRC343, PRC148, PRC152 or PRC117F
-- **LOGISTICS:** Calling the respawn vehicle moves its ownership to the server before the driver is spawned. The call is cancelled if the transfer does not complete within 10 seconds
+- **LOGISTICS:** Calling the respawn vehicle moves its ownership to the server before spawning the driver. The call is cancelled if the transfer does not complete within 10 seconds
 - **LOGISTICS:** Calling the respawn vehicle while it has a driver replaces that driver with a new one sent to the new position
-- **LOGISTICS:** Respawning players only go into cargo seats of the respawn vehicle, never the driver or turret seats
+- **LOGISTICS:** Respawning players are placed only in the respawn vehicle's cargo seats
 
 ### Removed
 - **AI MECHANICS:** Convoy Contact Code attribute. Listen for `rc_convoy_contacted` instead
