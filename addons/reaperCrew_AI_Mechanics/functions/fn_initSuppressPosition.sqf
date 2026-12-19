@@ -33,7 +33,7 @@ _activationTrigger setTriggerActivation ["ANYPLAYER", "PRESENT", true];
 
 // Trigger fires when players on foot are present and additional condition is met
 _triggerCondition = format ["(this && {isTouchingGround _x} count thisList > 0) && %1", _additionalCondition];
-_activationTrigger setTriggerStatements [_triggerCondition, "[thisTrigger] call reapercrew_ai_mechanics_fnc_activateSuppressPosition;", ""];
+_activationTrigger setTriggerStatements [_triggerCondition, "[thisTrigger] spawn reapercrew_ai_mechanics_fnc_activateSuppressPosition;", ""];
 
 // Store synchronised gunners on the trigger for the activation function
 _activationTrigger setVariable ["_syncGunners", (synchronizedObjects _logic)];

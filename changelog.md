@@ -4,6 +4,7 @@
 
 ### Changed
 - **AI MECHANICS:** Suppress Area gunners only fire at players on foot and on the ground whom they can see. Buildings, terrain and objects block line of sight. A synchronised static weapon or vehicle checks line of sight from its gunner
+- **AI MECHANICS:** Suppress Area gunners wait 10 seconds after the area activates before firing. This fixes a "Suspending not allowed in this context" error on activation
 
 # Version 6.4.1
 
