@@ -1,7 +1,7 @@
 /*
  * Author: Xeenenta
  * Activates the suppress position module. Each synchronised gunner independently
- * selects random players in the trigger zone and fires suppressive bursts at them.
+ * selects random visible infantry players in the trigger zone and fires suppressive bursts at them.
  *
  * Arguments:
  * 0: Trigger Object <OBJECT>
@@ -30,11 +30,27 @@ sleep 10;
 		params ["_triggerObject", "_gunner"];
 
 		while { triggerActivated _triggerObject && alive _gunner } do {
-			_allPlayersinZone = allPlayers inAreaArray _triggerObject;
+			// A synchronised static weapon or vehicle sees through its gunner
+			_observer = [gunner _gunner, _gunner] select (_gunner isKindOf "CAManBase");
+			_visiblePlayers = [];
 
-			// Only suppress if there are players in the zone
-			if (count _allPlayersinZone > 0) then {
-				_randomPlayer = selectRandom _allPlayersinZone;
+			// Targets are infantry on the ground whose head or centre mass the gunner can see
+			if (alive _observer) then {
+				_eye = eyePos _observer;
+				_gunnerVehicle = vehicle _observer;
+				_visiblePlayers = (allPlayers inAreaArray _triggerObject) select {
+					alive _x
+					&& {isNull objectParent _x}
+					&& {isTouchingGround _x}
+					&& {
+						([_gunnerVehicle, "VIEW", _x] checkVisibility [_eye, eyePos _x]) > 0.3
+						|| {([_gunnerVehicle, "VIEW", _x] checkVisibility [_eye, aimPos _x]) > 0.3}
+					}
+				};
+			};
+
+			if (_visiblePlayers isNotEqualTo []) then {
+				_randomPlayer = selectRandom _visiblePlayers;
 				[_gunner, getPosATL _randomPlayer, ([1, 10] call BIS_fnc_randomInt), 5, unitPos _gunner] call zen_ai_fnc_suppressiveFire;
 			};
 

@@ -1,5 +1,10 @@
 # Changelog
 
+# Version 6.4.2
+
+### Changed
+- **AI MECHANICS:** Suppress Area gunners only fire at players on foot and on the ground whom they can see. Buildings, terrain and objects block line of sight. A synchronised static weapon or vehicle checks line of sight from its gunner
+
 # Version 6.4.1
 
 ### Added

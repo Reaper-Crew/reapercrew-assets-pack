@@ -28,14 +28,23 @@ The Suppress Position module creates a trigger area where synchronized gunners w
 
 - Default area: 25m x 25m (with 20m height)
 - Trigger activates when any player is present AND touching ground
-- Gunners fire at random players within the trigger area
+- Gunners fire at random players within the trigger area that they can see
+
+## Targeting
+
+A gunner only fires at players who are:
+
+- On foot and touching the ground. Players in vehicles, static weapons or the air are ignored
+- Visible from the gunner's position. Buildings, terrain and objects block line of sight, and foliage and smoke block it partially. A player counts as visible if their head or centre mass is at least 30% visible
+
+A gunner with no visible targets holds fire and checks again on the next cycle. Players who take full cover stop drawing fire.
 
 ## How It Works
 
 1. Module creates a trigger at its position
 2. Synchronized objects (gunners) are stored
 3. When players enter: trigger activates after 10-second delay
-4. Each gunner targets random players in the zone, re-targeting every 1-10 seconds
+4. Each gunner targets a random visible player in the zone, re-targeting every 1-10 seconds
 5. Uses ZEN's `zen_ai_fnc_suppressiveFire` for realistic suppression
 6. Gunners continue firing while trigger is active
 
@@ -79,7 +88,7 @@ Players must cross a bridge on the mission route. Two machine gun positions on t
 4. Set Activation Code to: `bridgeAmbushSprung`
 5. In the trigger or script that starts the ambush, set: `bridgeAmbushSprung = true;`
 
-**Result:** The gunners hold fire until the ambush variable is set and a player is on the bridge area. From then on they lay sustained suppressive fire on random players in the zone, re-targeting every few seconds, while players are pinned in the kill zone. Pair with a [Foot Mobile reinforcement module](../reinforcements/foot-mobile.md) to close the trap.
+**Result:** The gunners hold fire until the ambush variable is set and a player is on the bridge area. From then on they lay sustained suppressive fire on random players they can see in the zone, re-targeting every few seconds, while players are pinned in the kill zone. Pair with a [Foot Mobile reinforcement module](../reinforcements/foot-mobile.md) to close the trap.
 
 ## Tips
 
@@ -94,3 +103,4 @@ Players must cross a bridge on the mission route. Two machine gun positions on t
 - Check gunners are properly synchronized to module
 - Ensure activation code returns true
 - Verify players are inside the trigger area AND on ground
+- Check the gunner has line of sight to the players. Gunners hold fire on players they cannot see
