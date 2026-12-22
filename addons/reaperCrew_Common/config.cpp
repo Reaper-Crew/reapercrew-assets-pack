@@ -160,9 +160,8 @@ class CfgMarkerColors
 		color[] = {0,0,0,1};
 		scope = 1;
 	};
-	// Reaper Crew marker colours - CC1 for the whole platoon, then one visually
-	// distinct colour per callsign. Declared ahead of the vanilla palette so they
-	// head the marker colour dropdown.
+	// Reaper Crew marker colours: CC1 for the whole platoon, then one per callsign.
+	// Reaper-2-1 to 2-4 are darker shades of Reaper-1-1 to 1-4.
 	class reaperCrew_ColorCC1: Default
 	{
 		name = "CC1";
@@ -175,28 +174,64 @@ class CfgMarkerColors
 		color[] = {1.0,0.75,0.0,1};
 		scope = 2;
 	};
-	class reaperCrew_ColorReaper1: Default
+	class reaperCrew_ColorReaper1_0: Default
+	{
+		name = "Reaper-1-0";
+		color[] = {0.3,0.3,0.6,1};
+		scope = 2;
+	};
+	class reaperCrew_ColorReaper1_1: Default
 	{
 		name = "Reaper-1-1";
 		color[] = {0.15,0.4,0.9,1};
 		scope = 2;
 	};
-	class reaperCrew_ColorReaper2: Default
+	class reaperCrew_ColorReaper1_2: Default
 	{
 		name = "Reaper-1-2";
 		color[] = {0.85,0.1,0.1,1};
 		scope = 2;
 	};
-	class reaperCrew_ColorReaper3: Default
+	class reaperCrew_ColorReaper1_3: Default
 	{
 		name = "Reaper-1-3";
 		color[] = {0.1,0.65,0.15,1};
 		scope = 2;
 	};
-	class reaperCrew_ColorReaper4: Default
+	class reaperCrew_ColorReaper1_4: Default
 	{
 		name = "Reaper-1-4";
 		color[] = {0.6,0.2,0.85,1};
+		scope = 2;
+	};
+	class reaperCrew_ColorReaper2_0: Default
+	{
+		name = "Reaper-2-0";
+		color[] = {0.55,0.3,0.15,1};
+		scope = 2;
+	};
+	class reaperCrew_ColorReaper2_1: Default
+	{
+		name = "Reaper-2-1";
+		color[] = {0.08,0.22,0.55,1};
+		scope = 2;
+	};
+	class reaperCrew_ColorReaper2_2: Default
+	{
+		name = "Reaper-2-2";
+		color[] = {0.5,0.05,0.05,1};
+		scope = 2;
+	};
+	class reaperCrew_ColorReaper2_3: Default
+	{
+		name = "Reaper-2-3";
+		color[] = {0.05,0.38,0.08,1};
+		scope = 2;
+	};
+	class reaperCrew_ColorReaper2_4: Default
+	{
+		name = "Reaper-2-4";
+		color[] = {0.35,0.1,0.5,1};
 		scope = 2;
 	};
 	class reaperCrew_ColorHammer: Default
@@ -233,6 +268,12 @@ class CfgMarkerColors
 	{
 		name = "Sentry";
 		color[] = {0.85,0.1,0.75,1};
+		scope = 2;
+	};
+	class reaperCrew_ColorSunray: Default
+	{
+		name = "Sunray";
+		color[] = {1.0,1.0,0.6,1};
 		scope = 2;
 	};
 	class ColorBlack: Default
