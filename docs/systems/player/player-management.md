@@ -406,6 +406,14 @@ hintSilent parseText _info;
 
 ---
 
+## Purge Loadout
+
+Eden and Zeus arsenals have a **Purge Loadout** button. It removes every item, weapon and insignia from the unit being edited, so a loadout can be built from nothing. Face is unchanged.
+
+- Appears in the ACE and vanilla arsenals when opened from Eden or Zeus. Arsenals players open from crates or actions do not show it.
+- Asks for confirmation. Cancelling changes nothing.
+- In Eden, the purge applies to the unit when the arsenal is closed with OK, like any other arsenal edit.
+
 ## Troubleshooting
 
 ### ACRE Radios Not Configured

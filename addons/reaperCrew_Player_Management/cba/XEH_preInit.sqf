@@ -14,3 +14,6 @@
 	false,
 	1
 ] call cba_settings_fnc_init;
+
+// Purge Loadout arsenal button. Registered here so it also runs in Eden
+call compileScript ["rc_assets_pack\addons\reaperCrew_Player_Management\functions\fn_initPurgeLoadout.sqf"];

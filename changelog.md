@@ -1,5 +1,10 @@
 # Changelog
 
+# Version 6.5
+
+### Added
+- **PLAYER MANAGEMENT:** Purge Loadout button in the ACE and vanilla arsenals when opened from Eden or Zeus. After confirmation it removes all gear, weapons and insignia, leaving the face unchanged. Arsenals opened by players do not show it
+
 # Version 6.4.2
 
 ### Changed

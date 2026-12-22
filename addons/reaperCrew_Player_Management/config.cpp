@@ -57,6 +57,9 @@ class CfgFunctions
 			class savePlayerLoadoutLocal{};
 			class fixPlayerFatigueGlobal{};
 			class fixPlayerFatigueLocal{};
+			class initPurgeLoadout{};
+			class purgeLoadoutAce{};
+			class purgeLoadoutBI{};
 		};
 	};
 	class reapercrew_player_groups
