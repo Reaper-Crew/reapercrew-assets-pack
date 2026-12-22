@@ -11,10 +11,10 @@ Informational boards, in the same placard style as the callsign signs.
 * rc_assets_pack\addons\reaperCrew_Common\data\general_communications.paa
 * rc_assets_pack\addons\reaperCrew_Common\data\general_channels.paa
 
-`general_channels.paa` lists the whole callsign matrix on one board, so it needs remaking
-whenever a channel changes.
+`general_channels.paa` lists the whole callsign matrix on one board, so remake it whenever
+a channel changes.
 
-Brand artwork, not signage.
+Brand artwork:
 
 * rc_assets_pack\addons\reaperCrew_Common\data\general_standardLogo.paa
 * rc_assets_pack\addons\reaperCrew_Common\data\insignia.paa
@@ -22,9 +22,9 @@ Brand artwork, not signage.
 
 ### Callsigns
 
-Each sign states its callsign and the block and channel that callsign's PRR is tuned to.
-There is one sign per callsign, including the bare name for an asset deploying alone, so
-pick the sign matching the group name the element actually uses. Listed in channel order.
+Each sign shows its callsign and the block and channel its PRR is tuned to. There is one
+sign per callsign, including the bare name for an asset deploying alone; use the sign
+matching the element's group name. Listed in channel order.
 
 * rc_assets_pack\addons\reaperCrew_Common\data\billboard_reaper11.paa
 * rc_assets_pack\addons\reaperCrew_Common\data\billboard_reaper12.paa
@@ -59,7 +59,7 @@ pick the sign matching the group name the element actually uses. Listed in chann
 
 # Marker Colours
 
-`reaperCrew_Common` adds a CC1 colour for markers that concern the whole platoon and one colour per callsign. Reaper-2-1 to 2-4 are darker shades of Reaper-1-1 to 1-4. They appear in the marker colour dropdown in Eden, Zeus and the in-game map alongside the vanilla palette (the vanilla colours remain available), and can be used from script with `setMarkerColor`. They are listed after the vanilla colours in the dropdown, which is an engine behaviour an addon cannot change: added colours are always appended to the base-game set.
+`reaperCrew_Common` adds a CC1 colour for platoon-wide markers and one colour per callsign. Reaper-2-1 to 2-4 are darker shades of Reaper-1-1 to 1-4. The colours appear in the marker colour dropdown in Eden, Zeus and the in-game map, listed after the vanilla colours, and work from script with `setMarkerColor`. An addon cannot change that order: the engine always appends added colours to the base-game set.
 
 | Classname | Display Name | RGB |
 |-----------|--------------|-----|
@@ -83,9 +83,9 @@ pick the sign matching the group name the element actually uses. Listed in chann
 | `reaperCrew_ColorSentry` | Sentry | 0.85, 0.1, 0.75 |
 | `reaperCrew_ColorSunray` | Sunray | 1.0, 1.0, 0.6 |
 
-CC1 takes the same value as the vanilla `ColorGreen`, which is the colour already used across all callsigns for platoon-wide markers. The two entries look identical in the dropdown; pick `reaperCrew_ColorCC1` so the intent is readable.
+CC1 matches the vanilla `ColorGreen`, already used by all callsigns for platoon-wide markers. The two entries look identical in the dropdown; pick `reaperCrew_ColorCC1` so the intent is readable.
 
-The vanilla `colorCivilian` entry is the one used for aviation markers, so it is shown in the dropdown as **Aviation**. It has no fixed RGB: it inherits `ColorCIV`, which reads each player's own map colour settings, so the literal colour differs per player and its alpha is 0.8 rather than the 1 used by the entries above.
+The vanilla `colorCivilian` entry is used for aviation markers, so the dropdown shows it as **Aviation**. It has no fixed RGB: it inherits `ColorCIV`, which reads each player's own map colour settings, so the colour differs per player. Its alpha is 0.8, against 1 for the entries above.
 
 ```sqf
 "marker_reaper11" setMarkerColor "reaperCrew_ColorReaper1_1";

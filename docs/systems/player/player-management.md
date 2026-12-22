@@ -2,11 +2,11 @@
 
 ## Overview
 
-The Player Management system contains a mixture of features. Some are modules that can be placed and used in a mission or Zeus, others are automatic functions that run at the start of every mission, during respawn, or when reloading.
+The Player Management system includes modules you place in a mission or Zeus, and automatic functions that run at mission start, on respawn or when reloading.
 
 ## Modules
 
-All modules are found in Eden Editor under: `Systems (F5) > Modules > Reaper Crew - Player Management`
+Modules are in Eden Editor under: `Systems (F5) > Modules > Reaper Crew - Player Management`
 
 ### Disarm All Players
 
@@ -45,7 +45,7 @@ Strips all equipment from players and assigns parade/ceremonial uniforms based o
 |-------------|-----------|
 | Save Player Loadout | `reaperCrew_moduleSavePlayerLoadout` |
 
-Captures and stores player loadouts for later restoration.
+Stores player loadouts for later restoration.
 
 **Behaviour:**
 1. Uses ACRE API to filter loadout (excludes ACRE radios)
@@ -70,7 +70,7 @@ if (count _savedLoadout > 0) then {
 |-------------|-----------|
 | Fix Fatigue | `reaperCrew_moduleFixFatigue` |
 
-Used to fix bugs that sometimes occur with player fatigue not being properly reset.
+Fixes player fatigue that has not reset properly.
 
 **Behaviour:**
 - Executes `player setFatigue 0` on all players
@@ -89,7 +89,7 @@ Used to fix bugs that sometimes occur with player fatigue not being properly res
 
 Found in the Eden Editor asset browser (Props) under: `Reaper Crew > Player`, or in the Zeus asset list.
 
-A laptop with two ACE interaction actions built in, so loadout saving and self healing are available in any mission without a supporting framework. Walk up to the laptop and use the ACE interaction menu (default Windows key).
+A laptop with two ACE actions, for saving loadouts and self healing, that works in any mission without a supporting framework. Use the ACE interaction menu on it (default Windows key).
 
 **Actions:**
 
@@ -100,7 +100,7 @@ A laptop with two ACE interaction actions built in, so loadout saving and self h
 
 **Restoring a saved loadout:**
 
-The laptop only saves the loadout. Restoring it is left to the mission. The usual place to do this is the respawn template or an `onPlayerRespawn` script:
+The laptop only saves the loadout. The mission must restore it, usually in the respawn template or an `onPlayerRespawn` script:
 
 ```sqf
 _savedLoadout = player getVariable ["Saved_Loadout", []];
@@ -117,7 +117,7 @@ These systems run automatically when the addon loads (postInit):
 
 ### ACRE Radio Configuration
 
-Automatically configures ACRE radio preset channels on mission start.
+Configures ACRE radio preset channels on mission start.
 
 **CBA Setting:**
 
@@ -147,13 +147,13 @@ The server or mission value applies to all clients, including players who join i
 
 **Personal Radio (PRC343) Channel Assignment:**
 
-Group-based automatic channel selection:
+The channel is chosen automatically from the group ID.
 
 An asset that deploys alone shares a net with the first of its series, so `Fury` and
 `Fury-1` tune to the same channel. Later instances are separate elements and take their own
 nets. A Reaper section's number is its channel.
 
-The radio presents channels in blocks of 16, which is how a player sees them, so the table
+Players see channels in blocks of 16, so the table
 gives both. Block 1 carries the manoeuvre and support elements, Block 2 the logistics and
 aviation elements.
 
@@ -204,7 +204,7 @@ Push-To-Talk keys are assigned in the order PRC343, PRC148, PRC152, PRC117F, usi
 
 ### Unit Insignia System
 
-Automatically applies unit insignia based on player's group and role.
+Applies unit insignia based on the player's group and role.
 
 **Insignia Classname Construction:**
 ```
@@ -219,7 +219,7 @@ reaperCrew_[GroupName]_[RoleDescription]
 5. Fallback to `reaperCrew_default_insignia` if not found
 
 **Rank Assignment:**
-Certain roles automatically receive COLONEL rank:
+These roles receive COLONEL rank:
 - Platoon Commander
 - Section Commander
 - Vehicle Commander
@@ -235,7 +235,7 @@ rc_assets_pack\addons\reaperCrew_Clothing\data\Insignias\ReaperCrewLogoPatch.paa
 
 ### NVG Colour Effect
 
-Applies a Modern Warfare-style green tint when NVGs are activated, replacing the default ArmA 3 NVG appearance.
+When NVGs are activated, replaces the default ArmA 3 NVG appearance with a Modern Warfare-style green tint.
 
 **CBA Setting:**
 
@@ -256,9 +256,9 @@ Applies a Modern Warfare-style green tint when NVGs are activated, replacing the
 Displays a flashing on-screen notification when a player is being treated by another player via ACE medical.
 
 **Events Monitored:**
-- `ace_treatmentStarted` - Shows "{Medic Name} is treating you"
-- `ace_treatmentSucceded` - Stops notification
-- `ace_treatmentFailed` - Stops notification
+- `ace_treatmentStarted`: shows "{Medic Name} is treating you"
+- `ace_treatmentSucceded`: stops notification
+- `ace_treatmentFailed`: stops notification
 
 **Behaviour:**
 - Only fires for treatment by another player (self-treatment ignored)
@@ -270,7 +270,7 @@ Displays a flashing on-screen notification when a player is being treated by ano
 
 ### ACE Actions
 
-Automatically adds ACE self-actions on mission start.
+Adds ACE self-actions on mission start.
 
 **Group Info Action:**
 - Location: ACE_SelfActions
@@ -305,7 +305,7 @@ REAPER-1-2
 
 ### Weight Colour Coding
 
-Player weight is colour-coded to indicate load status:
+Player weight is colour-coded by load:
 
 | Weight | Colour | Hex Code |
 |--------|-------|----------|
@@ -419,7 +419,7 @@ Eden and Zeus arsenals have a **Purge Loadout** button. It removes every item, w
 ### ACRE Radios Not Configured
 
 - Verify ACRE2 is loaded
-- Check 15-second initialization delay has passed
+- Check the 15-second initialisation delay has passed
 - Confirm player has radios in inventory
 
 ### Insignia Not Appearing

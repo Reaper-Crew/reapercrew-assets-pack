@@ -1,40 +1,40 @@
-# Logistcal System
+# Logistical System
 
 ## Overview
 
-The logistical system is our in-house system for spawning resupply crates and other resources during operations. Utilising this system to spawn crates only when required, reduces the number of objects on the map and allows us to avoid having a bunch of resupply crates in the spawn area.
+The logistical system is our in-house system for spawning resupply crates and other resources during operations. Spawning crates only when needed reduces the number of objects on the map and keeps resupply crates out of the spawn area.
 
 ## Quick Start
 
-To get started, place an object that you'd like to use as your resupply point. It can be any object you'd like, but ideally we like to use a single cargo container, since it looks the part and doesn't take up much space.
+Place an object to use as the resupply point. Any object works, but we prefer a single cargo container, since it looks the part and takes up little space.
 
 Next, go to `Systems (F5) > Modules > Reaper Crew - Logistics > Resupply Point` and place the module next to the cargo container.
 
-Then, syncronise the module to the cargo container.
+Then synchronise the module to the cargo container.
 
 ![](https://imgur.com/eO3Wqxb.png)
 
-The settings for this resupply module can be found in the addon settings under 'Reaper Crew - Logistics'. You can add a comma seperated list of classnames for each category, and simply leave a category blank if you don't have any magazines of that type you'd like to add.
+The resupply module's settings are in the addon settings under 'Reaper Crew - Logistics'. Add a comma-separated list of classnames for each category, or leave a category blank if you have no magazines of that type to add.
 
-*Note: A simple way to get these classnames is by using the Export function on the BI Virtual Arsenel.*
+*Note: The Export function on the BI Virtual Arsenal is a simple way to get these classnames.*
 
 ![](https://imgur.com/5GlZ3tx.png)
 
-Make sure to save these settings under the 'mission' settings, rather than the server or client settings.
+Save these settings under the 'mission' settings, rather than the server or client settings.
 
-Once spawned, all supply crates can be moved using ACE's native dragging, no matter how heavy their contents are. The medical crate is the only crate that can also be carried, so it can be lifted over obstacles. The old scripted 'Pick Up' and 'Drop Object' actions have been removed in favour of ACE dragging.
+Once spawned, all supply crates can be moved with ACE dragging, however heavy their contents. The medical crate can also be carried, so it can be lifted over obstacles.
 
 ## Vehicle Deliveries
 
-The Vehicle Delivery system is designed to allow players to replenish vehicles lost during operations. It is particularly necessary when dealing with assets that cannot be loaded into other vehicles, such as tanks, SPGs and some cars. 
+The Vehicle Delivery system lets players replace vehicles lost during operations. It is most needed for assets that cannot be loaded into other vehicles, such as tanks, SPGs and some cars.
 
-Once requested, the vehicle will be driven by AI to the players location. During this time it will be immune from all damage, this is to prevent vehicles accidently becoming broken or damaged owing to the AI's love for smashing into trees and other objects. This immunity from damage is removed once the the waypoint is reached, and the AI driver will be automatically deleted along with its temporary group, so repeated deliveries don't leave empty groups behind. It is important to wait for the waypoint to complete fully to avoid any issues with vehicles being immunue to damage.
+Once requested, the vehicle is driven by AI to the players' location. It is immune to all damage on the way, to stop the AI driver breaking it on trees and other objects. Immunity ends when the waypoint is reached, and the AI driver is deleted along with its temporary group, so repeated deliveries don't leave empty groups behind. Wait for the waypoint to complete fully, or the vehicle may stay immune to damage.
 
-The settings for this system are defined under 'Reaper Crew - Logistics'.
+The settings for this system are under 'Reaper Crew - Logistics'.
 
-* Deliverable Vehicles - A comma seperated list of vehicles that can be requested
-* Permitted Groups - A comma seperated list of group callsigns that can request vehicles
+* Deliverable Vehicles: a comma-separated list of vehicles that can be requested
+* Permitted Groups: a comma-separated list of group callsigns that can request vehicles
 
-Once configured, vehicles can be requested by ACE Self Interact > Equipment > Select vehicle
+Once configured, request vehicles with ACE Self Interact > Equipment > Select vehicle
 
 ![Imgur](https://imgur.com/1Le3H6U.png)

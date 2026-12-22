@@ -8,19 +8,19 @@ Part of the [Reinforcements System](reinforcements-system.md). Found in Eden und
 
 ## Overview
 
-Infantry spawn with a boat at a [Marine Spawnpoint](spawnpoints.md) and land at predefined [Marine LZ](spawnpoints.md#marine-lz) locations, then rush.
+Infantry spawn with a boat at a [Marine Spawnpoint](spawnpoints.md), land at predefined [Marine LZ](spawnpoints.md#marine-lz) locations, then rush.
 
-**Best for:** Amphibious operations, coastal objectives, island terrain.
+Best for amphibious operations, coastal objectives and island terrain.
 
 ## Attributes
 
-This module uses the [common infantry module attributes](reinforcements-system.md#common-infantry-module-attributes) only: Reinforcement Count, Zone Limit Mode, Zone Ceiling, Zone Ratio, troop type checkboxes, Rush Mode, Wave Delay, Additional Condition and Code on Spawn. Landing positions come from Marine LZ modules, not direction/distance attributes.
+This module uses only the [common infantry module attributes](reinforcements-system.md#common-infantry-module-attributes): Reinforcement Count, Zone Limit Mode, Zone Ceiling, Zone Ratio, troop type checkboxes, Rush Mode, Wave Delay, Additional Condition and Code on Spawn. Landing positions come from Marine LZ modules.
 
 ## Behaviour
 
 1. Spawns infantry group with boat at marine spawnpoint
 2. Group boards boat
-3. Boat travels to synchronized Marine LZ
+3. Boat travels to a synchronised Marine LZ
 4. Group dismounts and executes `taskRush` (2km radius)
 
 ## Requirements
@@ -39,7 +39,7 @@ This module uses the [common infantry module attributes](reinforcements-system.m
 
 Players raid a coastal facility. Enemy marines counter-attack by boat from an offshore island.
 
-**Eden setup:**
+Eden setup:
 
 1. Place a **Marine Spawnpoint** on the island shoreline
 2. Place two or three **Marine LZ** modules on beaches near the facility, spread out so landings vary
@@ -48,11 +48,11 @@ Players raid a coastal facility. Enemy marines counter-attack by boat from an of
    - Reinforcement Count: `30`
    - Wave Delay: `120` (boats take time to arrive; a longer delay stops waves stacking up)
 
-**Result:** While players are in the facility area, boats spawn at the island, motor to a random synchronised LZ, land troops and the troops rush the facility. The inbound troops count towards the [zone ceiling](reinforcements-system.md#zone-ceiling--wave-mechanics) while at sea, so the module will not flood the water with boats. Attribute values not listed are left at their defaults.
+Result: while players are in the facility area, boats spawn at the island, motor to a random synchronised LZ and land troops, who rush the facility. Troops at sea count towards the [zone ceiling](reinforcements-system.md#zone-ceiling--wave-mechanics), so the module will not flood the water with boats. Unlisted attributes stay at their defaults.
 
 ## Troubleshooting
 
-See the [general troubleshooting](reinforcements-system.md#general-troubleshooting) section. Marine specific checks:
+See [general troubleshooting](reinforcements-system.md#general-troubleshooting). Marine specific checks:
 
 - Verify Marine LZ modules are synchronised to the Marine Spawnpoint
 - Ensure LZ positions are accessible by boat (water/beach)

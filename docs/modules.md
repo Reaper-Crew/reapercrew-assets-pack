@@ -1,6 +1,6 @@
 # Modules
 
-Index of all Eden modules in the pack, grouped by editor category. See the linked system docs for full attribute references.
+Every Eden module in the pack, by editor category. The linked system docs cover attributes in full.
 
 ## Reaper Crew - AI Mechanics
 
@@ -8,7 +8,7 @@ Index of all Eden modules in the pack, grouped by editor category. See the linke
 
 | Module | Classname | Purpose |
 |--------|-----------|---------|
-| [Garrison Area](systems/ai/garrison.md) | `reaperCrew_moduleGarrison` | Spawns AI defending buildings within the module area |
+| [Garrison Area](systems/ai/garrison.md) | `reaperCrew_moduleGarrison` | Spawns AI defending buildings in the module area |
 | [Patrol Area](systems/ai/patrol.md) | `reaperCrew_modulePatrol` | Spawns variable-sized groups patrolling the module area |
 | [Suppress Area](systems/ai/suppress-position.md) | `reaperCrew_moduleSuppressPosition` | Synced static gunners suppress players entering the area |
 | [Convoy](systems/ai/convoy.md) | `reaperCrew_moduleAwesomeConvoy` | AI convoy from synced vehicles with contact behaviour |
@@ -35,7 +35,7 @@ Index of all Eden modules in the pack, grouped by editor category. See the linke
 | [Marauding Vehicles](systems/reinforcements/marauding.md) | `reaperCrew_moduleReinforcementsHeadlessMaraudingVehicles` | Persistent armour/technical pressure on an area |
 | [Marauding Aircraft](systems/reinforcements/marauding.md) | `reaperCrew_moduleReinforcementsHeadlessMaraudingAircrafts` | Persistent air pressure on an area |
 
-All four spawnpoint types share the same attributes: Additional Condition, Inner Zone exclusion radius, Capturable (permanently disabled once a player reaches the inner zone) and Debug Markers. Marauding Vehicles and Aircraft also take an Additional Condition attribute.
+All four spawnpoint types share these attributes: Additional Condition, Inner Zone exclusion radius, Capturable (permanently disabled once a player reaches the inner zone) and Debug Markers. Marauding Vehicles and Aircraft also have an Additional Condition attribute.
 
 ## Reaper Crew - Ambience
 

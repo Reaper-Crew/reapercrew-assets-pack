@@ -2,12 +2,12 @@
 
 ## Overview
 
-The Logistics System provides mission makers with a comprehensive suite of tools for managing resupply operations, vehicle delivery, and mobile respawn capabilities. By spawning resources only when required, the system reduces object count and avoids cluttering spawn areas with resupply crates.
+The Logistics System handles resupply, vehicle delivery and mobile respawn. It spawns resources only when needed, which reduces object count and keeps spawn areas clear of resupply crates.
 
 ## Quick Start
 
 1. Place a Resupply Point module from Eden Editor
-2. Synchronize the module to any object (cargo container recommended)
+2. Synchronise the module to any object (cargo container recommended)
 3. Configure crate contents in CBA Settings (`Options > Addon Options > Reaper Crew - Logistics`)
 4. Save settings in the **Mission** tab
 
@@ -19,17 +19,17 @@ The Logistics System provides mission makers with a comprehensive suite of tools
 |-------------|-----------|
 | Resupply Point | `reaperCrew_moduleResupplyPoint` |
 
-The Resupply Point module enables players to spawn supply crates on demand.
+The Resupply Point module lets players spawn supply crates on demand.
 
 ### Setup
 
 1. Place any object to serve as the resupply hub (cargo containers work well)
 2. Place the **Resupply Point** module (`Systems (F5) > Modules > Reaper Crew - Logistics`)
-3. Synchronize the module to your object (or attach in Zeus)
+3. Synchronise the module to your object (or attach in Zeus)
 
 ### Available Crate Types
 
-Players interact with the synchronized object via ACE menu to spawn crates:
+Players spawn crates through the ACE menu on the synchronised object:
 
 | Crate | Classname | Contents |
 |-------|-----------|----------|
@@ -40,7 +40,7 @@ Players interact with the synchronized object via ACE menu to spawn crates:
 | Vehicle Ammo | `RC_VirtualReammoBox_F` | 1000 units ACE rearm supply |
 | Transport | `Land_WoodenCrate_01_F` | Empty crate for general use |
 
-All crates can be dragged via ACE regardless of how much they contain. Only the medical crate can also be carried, so it can be lifted over obstacles when moving casualties' supplies forward.
+All crates can be dragged via ACE whatever they contain. Only the medical crate can also be carried, so it can be lifted over obstacles when moving casualties' supplies forward.
 
 ### ACE Interaction
 
@@ -58,7 +58,7 @@ ACE_MainActions
 ### Troubleshooting
 
 **Crates Not Spawning:**
-- Verify module is synchronized → object
+- Verify the module is synchronised to an object
 - Check module was placed in Eden Editor (not Zeus)
 - Ensure CBA Settings are saved in the Mission tab
 
@@ -123,13 +123,13 @@ Configured via CBA Settings:
 
 ### Overview
 
-The Vehicle Delivery system allows authorized players to request replacement vehicles that are driven to their location by AI. This is essential for assets that cannot be transported (tanks, SPGs, large vehicles).
+The Vehicle Delivery system lets authorised players request replacement vehicles, which AI drive to their location. Use it for assets that cannot be transported (tanks, SPGs, large vehicles).
 
 | Editor Name | Classname |
 |-------------|-----------|
 | Vehicle Spawnpoint | `reaperCrew_moduleResupplyVehicleSpawnpoint` |
 
-Place this module to mark where delivery vehicles will spawn.
+Marks where delivery vehicles spawn.
 
 ### Setup
 
@@ -140,17 +140,17 @@ Place this module to mark where delivery vehicles will spawn.
 ### Requesting a Vehicle
 
 1. ACE Self-Interact > Equipment > Select vehicle type
-2. Map opens - click to select delivery destination
-3. Progress bar indicates spawn in progress
+2. Click the map to select the delivery destination
+3. A progress bar shows while the vehicle spawns
 4. AI driver delivers vehicle to location
-5. Upon arrival, driver is deleted and damage protection removed
+5. On arrival, the driver is deleted and damage protection removed
 
 ### Delivery Mechanics
 
-- **Damage Immunity:** Vehicle is invulnerable during transit (prevents AI collision damage)
-- **Driver:** Civilian AI with careless behaviour, deleted on arrival; its temporary group is automatically removed once empty, so repeated deliveries do not accumulate empty groups
-- **Important:** Wait for full waypoint completion before taking vehicle
-- **Event:** Each delivery raises the global CBA event `rc_logistics_vehicleSpawned` with `[vehicle, driver]` once the driver has its waypoint
+- The vehicle is invulnerable in transit, so AI collisions do not damage it
+- The driver is a civilian AI with careless behaviour, deleted on arrival. Its temporary group is removed once empty, so repeated deliveries do not accumulate empty groups
+- **Important:** Wait for full waypoint completion before taking the vehicle
+- Each delivery raises the global CBA event `rc_logistics_vehicleSpawned` with `[vehicle, driver]` once the driver has its waypoint
 
 ### CBA Settings
 
@@ -166,14 +166,14 @@ B_Truck_01_mover_F,B_MRAP_01_F,B_LSV_01_unarmed_F,B_Quadbike_01_F
 
 ### Script Overrides
 
-Mission makers can define custom code to run against spawned vehicles and drivers by setting global variables. These are evaluated on each spawn, so they can be updated mid-mission.
+Set these global variables to run custom code on spawned vehicles and drivers. They are evaluated on each spawn, so you can change them mid-mission.
 
 | Variable | Arguments | Description |
 |----------|-----------|-------------|
 | `reaperCrew_vehicleDelivery_onVehicleCreated` | `[_vehicle, _spawnPosition, _deliveryPoint]` | Code to run on the vehicle after creation |
 | `reaperCrew_vehicleDelivery_onDriverCreated` | `[_unit, _vehicle, _spawnPosition, _deliveryPoint]` | Code to run on each driver unit after loadout |
 
-Both default to `{}` (no-op) if not set. The code only runs where the vehicle/unit is local. If effects need to be broadcast (e.g. `setObjectTextureGlobal`), that is the responsibility of the override code.
+Both default to `{}` (no-op). The code runs only where the vehicle or unit is local, so the override must broadcast any effects itself (e.g. `setObjectTextureGlobal`).
 
 **Examples:**
 
@@ -206,7 +206,7 @@ reaperCrew_vehicleDelivery_onVehicleCreated = {};
 
 ### Overview
 
-The Respawn Vehicle system provides a mobile FOB capability where players respawn directly into a designated vehicle. The vehicle can also be recalled to a specified location.
+The Respawn Vehicle system is a mobile FOB. Players respawn directly into a designated vehicle, which can also be recalled to a chosen location.
 
 | Editor Name | Classname |
 |-------------|-----------|
@@ -216,7 +216,7 @@ The Respawn Vehicle system provides a mobile FOB capability where players respaw
 
 1. Place a vehicle to serve as the respawn point
 2. Place the **Respawn Vehicle** module
-3. Synchronize the vehicle to the module
+3. Synchronise the vehicle to the module
 4. (Optional) Enable supply refresh in CBA Settings
 
 ### Features
@@ -226,12 +226,12 @@ The Respawn Vehicle system provides a mobile FOB capability where players respaw
 - 2-second delay after respawn before teleport
 
 **Supply Refresh:**
-- Vehicle cargo can be automatically replenished
+- Vehicle cargo can refill automatically
 - Configurable refresh frequency (default: 30 minutes)
 - Refills both small arms and medical supplies
 
 **Vehicle Recall:**
-- Players can request the respawn vehicle come to them
+- Players can call the respawn vehicle to them
 - ACE Self-Interact > Call HQ Vehicle
 - AI driver delivers vehicle to selected map location, then driver and its temporary group are removed
 - Calling the vehicle while it has a driver replaces that driver with a new one
@@ -247,9 +247,9 @@ The Respawn Vehicle system provides a mobile FOB capability where players respaw
 
 ### Troubleshooting
 
-- Ensure vehicle is synchronized → module
+- Ensure the vehicle is synchronised to the module
 - Check supply refresh is enabled if expected
-- Verify only one vehicle is synchronized (uses first in list)
+- Verify only one vehicle is synchronised (uses first in list)
 
 ---
 
@@ -257,12 +257,12 @@ The Respawn Vehicle system provides a mobile FOB capability where players respaw
 
 ### Classname: `reaperCrew_FOB_Crate`
 
-A sling-loadable cargo crate with special consolidation ability. Like the other supply crates, it can be dragged via ACE regardless of weight but cannot be carried.
+A sling-loadable cargo crate that can consolidate supplies. Like the other supply crates, it can be dragged via ACE regardless of weight but cannot be carried.
 
 ### Special Action
 
 **Consolidate Supplies** (ACE interaction):
-- Collects all supply crates within 50m radius
+- Collects all supply crates within 50m
 - Transfers contents into FOB crate
 - Deletes consolidated crates
 - Collects from: Medical, Small Arms, and IDF crates
@@ -360,7 +360,7 @@ if (!isNull _vehicle) then {
 
 ## ACE Integration
 
-The Logistics system integrates with several ACE modules:
+The Logistics system uses these ACE modules:
 
 | ACE Module | Integration |
 |------------|-------------|

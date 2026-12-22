@@ -8,11 +8,11 @@ Part of the [Reinforcements System](reinforcements-system.md). Found in Eden und
 
 ## Overview
 
-A one-shot module that spawns individual infantry, each in its own group, and sends them at the players. Units appear at the module's position one at a time, which produces a trickle of contacts instead of a squad-sized assault.
+A one-shot module that spawns individual infantry, each in its own group, and sends them at the players. Units appear at the module's position one at a time, giving a trickle of contacts.
 
 Once players enter the module area it activates and cannot be stopped. After the last unit spawns, the module and its trigger delete themselves. Spawned units remain.
 
-**Best for:** Single ambush points, harassment, a scripted rush at a set moment.
+Best for: single ambush points, harassment, a scripted rush at a set moment.
 
 ## Attributes
 
@@ -61,4 +61,4 @@ See the [general troubleshooting](reinforcements-system.md#general-troubleshooti
 
 - Confirm at least one troop pool is ticked
 - Confirm the Additional Condition evaluates to true
-- Players must be on the ground to activate the module, so a player in a parachute or helicopter does not trigger it
+- Only players on the ground activate the module; a player in a parachute or helicopter does not

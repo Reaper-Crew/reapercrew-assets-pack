@@ -8,7 +8,7 @@ Part of the [AI Mechanics System](ai-mechanics.md). Found in Eden under `Systems
 
 ## Overview
 
-The Unlimited Ammo module gives synchronised vehicles infinite ammunition. Ammo is replenished instantly after each shot via a Fired event handler.
+The Unlimited Ammo module gives synchronised vehicles infinite ammunition. A Fired event handler replenishes ammo instantly after each shot.
 
 The [Garrison Area](garrison.md) module can apply the same unlimited ammo to the turrets and vehicles it crews.
 
@@ -25,11 +25,11 @@ The [Garrison Area](garrison.md) module can apply the same unlimited ammo to the
 2. Iterates all synchronised vehicles
 3. Adds a `Fired` event handler to each vehicle on all machines (JIP-safe)
 4. The event handler resets vehicle ammo to full after every shot
-5. Handles locality transfers automatically - the EH fires wherever the vehicle is local
+5. Handles locality transfers: the EH fires wherever the vehicle is local
 
 ## Worked Example: Sustained Fire Ambush
 
-An ambush position needs its static weapons to keep firing for the whole engagement without running dry.
+An ambush position's static weapons keep firing for the whole engagement.
 
 **Eden setup:**
 
@@ -37,15 +37,15 @@ An ambush position needs its static weapons to keep firing for the whole engagem
 2. Place a [Suppress Area](suppress-position.md) module over the kill zone and synchronise both guns to it
 3. Place an **Unlimited Ammo** module anywhere convenient and synchronise both guns to it as well
 
-**Result:** The gunners suppress players in the kill zone indefinitely. Each shot is instantly replenished, so the guns never pause to reload beyond their normal firing rhythm and never run out mid-engagement.
+Result: the gunners suppress players in the kill zone indefinitely. Each shot is replenished instantly, so the guns keep their normal firing rhythm and never run out.
 
 ## Tips
 
-- Sync any vehicle type - works with static weapons, armour, aircraft, etc.
+- Works with any vehicle type: static weapons, armour, aircraft, etc.
 - Multiple vehicles can be synced to a single module
 
 ## Troubleshooting
 
 **Vehicle runs out of ammo:**
 - Verify the vehicle is synchronised to the module (check sync line in Eden)
-- Ensure the vehicle is not a `Man` unit - only vehicles are processed
+- Ensure the vehicle is not a `Man` unit. Only vehicles are processed

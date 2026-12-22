@@ -8,14 +8,14 @@ Part of the [AI Mechanics System](ai-mechanics.md). Found in Eden under `Systems
 
 ## Overview
 
-The Patrol Area module fills a zone with patrolling AI. It spawns variable sized groups up to a maximum unit count, drawn from the regular, elite and special forces troop pools (configured via CBA settings in [AI Common](ai-common.md)), and assigns each group a LAMBS patrol confined to the module's area. Skill levels are applied automatically based on the troop type selected.
+The Patrol Area module fills a zone with patrolling AI. It spawns groups of varying size up to a maximum unit count, drawn from the regular, elite and special forces troop pools set in the CBA settings in [AI Common](ai-common.md), and gives each group a LAMBS patrol confined to the module's area. Skill comes from the selected troop type.
 
 ## Quick Start
 
-1. Place the **Patrol Area** module in Eden Editor
-2. Resize the module's area to cover the zone you want patrolled
+1. Place a **Patrol Area** module in Eden
+2. Resize its area to cover the zone to patrol
 3. Configure the troop types, group sizes and maximum unit count
-4. (Optional) Synchronise a trigger to the module to defer spawning until the trigger activates
+4. (Optional) Synchronise a trigger to delay spawning until it activates
 5. Preview or start the mission
 
 ## Attributes
@@ -28,32 +28,32 @@ The Patrol Area module fills a zone with patrolling AI. It spawns variable sized
 | Special Forces | `specialTroops` | Checkbox | false | Include special forces from unit pool |
 | Min Group Size | `minGroupSize` | Number | 3 | Minimum number of units in each patrol group |
 | Max Group Size | `maxGroupSize` | Number | 6 | Maximum number of units in each patrol group |
-| Code on Spawn | `codeOnSpawn` | String | `"true"` | Custom SQF code executed when each patrol group spawns |
+| Code on Spawn | `codeOnSpawn` | String | `"true"` | SQF run when each patrol group spawns |
 
 ## Area Configuration
 
 - Default area: 100m x 100m
-- Use the area tool to resize and reshape the patrol zone (rectangular or elliptical)
-- Groups spawn at random positions within the area and patrol the whole zone
-- Water positions are rejected when placing groups
+- Resize and reshape the zone with the area tool (rectangular or elliptical)
+- Groups spawn at random positions in the area and patrol the whole zone
+- Spawn positions on water are rejected
 
 ## How It Works
 
-1. Module initialises on server and waits for a synchronised trigger to activate (if one exists)
-2. Builds the troop pool from the enabled troop types
-3. Spawns groups of random size (between Min and Max Group Size) until the Max Units cap is reached, with the final group trimmed so the cap is never exceeded
+1. The module initialises on the server and waits for any synchronised trigger to activate
+2. The troop pool is built from the enabled troop types
+3. Groups of random size (between Min and Max Group Size) spawn until Max Units is reached, with the final group trimmed so the cap is never exceeded
 4. Each group spawns at a random land position inside the area
-5. Each group is assigned a LAMBS patrol confined to the zone, distributed across headless clients (one call per group), with dispatches staggered (one every 3 seconds) so a mid-mission activation doesn't spawn every group in one frame and cause jitter
-6. Skill is automatically set based on the troop type (Regular/Elite/SF) from CBA settings
-7. Groups are marked for engine auto-deletion once every member is dead, so empty groups never accumulate towards the per-side group limit
+5. Each group gets a LAMBS patrol confined to the zone. Groups are spread across headless clients and staggered one every 3 seconds, so a mid-mission activation doesn't spawn every group in one frame and cause jitter
+6. Skill comes from the troop type (Regular/Elite/SF) in the CBA settings
+7. The engine deletes each group once every member is dead, so empty groups never build up towards the per-side group limit
 
 ## Deferred Spawning
 
-To defer spawning until later in the mission, synchronise a trigger to the module. The module waits until the trigger activates before spawning any patrols. Any trigger condition works - area presence, a scripted variable, task states, etc. Without a synchronised trigger, patrols spawn at mission start.
+Synchronise a trigger to the module to delay spawning until the trigger activates. Any trigger condition works, such as area presence, a scripted variable or a task state. Without one, patrols spawn at mission start.
 
 ## Code Examples
 
-**Add Custom Equipment:**
+Add custom equipment:
 ```sqf
 {
     _x addItem "ACE_CableTie";
@@ -63,9 +63,9 @@ To defer spawning until later in the mission, synchronise a trigger to the modul
 
 ## Worked Example: Security Belt Around an Objective
 
-Players must infiltrate a fuel depot at night. The open ground around the depot is covered by roaming patrols, forcing a deliberate approach, while a smaller elite presence patrols inside the depot fence.
+Players infiltrate a fuel depot at night. Roaming patrols cover the open ground around it, forcing a deliberate approach, and a smaller elite force patrols inside the fence.
 
-**Eden setup:**
+Eden setup:
 
 1. Place a **Patrol Area** module centred on the depot and resize its area to a 600m x 600m ellipse covering the surrounding ground:
    - Max Units: `24`
@@ -73,21 +73,21 @@ Players must infiltrate a fuel depot at night. The open ground around the depot 
 2. Place a second **Patrol Area** module tightly over the depot itself (150m x 150m):
    - Max Units: `8`
    - Regular Troops: unticked, Elite Troops: ticked
-   - Code on Spawn: `_thisGroup setSpeedMode "LIMITED";` (a slow walking pace suits sentries)
+   - Code on Spawn: `_thisGroup setSpeedMode "LIMITED";` (a slow walk suits sentries)
 
-**Result:** Six to eight small patrols roam the approaches while two tighter elite patrols walk the depot interior. Attribute values not listed are left at their defaults. Skill for each pool comes from the AI Common CBA settings.
+Result: six to eight small patrols roam the approaches and two elite patrols walk the depot interior. Unlisted attributes stay at their defaults. Skill for each pool comes from the AI Common CBA settings.
 
 ## Tips
 
 - Keep Max Units reasonable for performance, especially on larger zones
-- Larger areas with smaller groups create a more dispersed patrol presence
-- Use Code on Spawn to apply custom behaviour, equipment or skill to each group (`_thisGroup` refers to the spawned group)
+- Larger areas with smaller groups spread the patrols out more
+- Use Code on Spawn to apply custom behaviour, equipment or skill to each group (`_thisGroup` is the spawned group)
 
 ## Troubleshooting
 
 **Units not spawning:**
 - Ensure at least one troop type checkbox is enabled
 - Check that selected troop pools have valid classnames
-- Verify the module area contains land (groups reject water positions)
+- Check the module area contains land (spawn positions on water are rejected)
 - If a trigger is synchronised to the module, check that it has activated
-- Groups spawn one every 3 seconds - large patrol areas take time to fully populate
+- Groups spawn one every 3 seconds, so large patrol areas take time to fill

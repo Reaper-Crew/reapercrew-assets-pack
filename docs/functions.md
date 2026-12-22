@@ -2,7 +2,7 @@
 
 ## reapercrew_player_management_fnc_setUnitInsigniaLocal
 
-Applies the correct callsign insignia to a player based on their group name and role description.
+Applies callsign insignia to a player based on their group name and role description.
 
 | Callsign | Supported Role names |
 |----------|---------------------|
@@ -20,4 +20,4 @@ Applies the correct callsign insignia to a player based on their group name and 
 
 ## reapercrew_common_fnc_groupCleanupWatcher
 
-Runs automatically on every machine (postInit). Deletes empty local groups every 15 minutes, guarding against the engine's silent per-side group limit. No setup required.
+Runs automatically on every machine (postInit). Deletes empty local groups every 15 minutes to stay under the engine's silent per-side group limit. No setup required.

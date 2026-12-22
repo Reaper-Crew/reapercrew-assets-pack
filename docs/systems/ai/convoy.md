@@ -8,13 +8,13 @@ Part of the [AI Mechanics System](ai-mechanics.md). Found in Eden under `Systems
 
 ## Overview
 
-The Convoy module creates a convoy system where vehicles maintain proper spacing and respond to contact. Vehicles will dismount crew when engaged and execute a task rush after contact.
+The Convoy module makes vehicles drive as a convoy, keeping their spacing and reacting to contact. Vehicles dismount crew when engaged, then task rush.
 
 ## Quick Start
 
-1. Place the **Convoy** module in Eden Editor
-2. Place vehicles with crews (driver + passengers)
-3. Synchronize vehicles to the module in order (first = lead vehicle)
+1. Place a **Convoy** module in Eden
+2. Place vehicles with crews (driver and passengers)
+3. Synchronise vehicles to the module in order, lead vehicle first
 4. Configure convoy behaviour and activation condition
 5. Create a variable trigger or set activation code
 
@@ -23,9 +23,9 @@ The Convoy module creates a convoy system where vehicles maintain proper spacing
 | Attribute | Property | Type | Default | Description |
 |-----------|----------|------|---------|-------------|
 | Max Speed | `reaperCrew_moduleAwesomeConvoy_maxSpeed` | Number | 40 | Maximum convoy speed (km/h) |
-| Convoy Separation | `reaperCrew_moduleAwesomeConvoy_convSeparation` | Number | 35 | Distance between vehicles (meters) |
+| Convoy Separation | `reaperCrew_moduleAwesomeConvoy_convSeparation` | Number | 35 | Distance between vehicles (metres) |
 | Stiffness Coefficient | `reaperCrew_moduleAwesomeConvoy_stiffnessCoeff` | Number | 0.2 | Lead vehicle braking for separation |
-| Damping Coefficient | `reaperCrew_moduleAwesomeConvoy_dampingCoeff` | Number | 0.6 | Braking to minimize relative speed |
+| Damping Coefficient | `reaperCrew_moduleAwesomeConvoy_dampingCoeff` | Number | 0.6 | Braking to minimise relative speed |
 | Curvature Coefficient | `reaperCrew_moduleAwesomeConvoy_curvatureCoeff` | Number | 0.3 | Lead vehicle braking on curves |
 | Link Stiffness | `reaperCrew_moduleAwesomeConvoy_stiffnessLinkCoeff` | Number | 0.1 | Follower acceleration/braking |
 | Path Update Frequency | `reaperCrew_moduleAwesomeConvoy_pathFrequecy` | Number | 0.05 | How often path updates (seconds) |
@@ -37,47 +37,47 @@ The Convoy module creates a convoy system where vehicles maintain proper spacing
 
 ## Speed Modes
 
-- **UNCHANGED** - No speed restrictions
-- **LIMITED** - Restricted speed
-- **NORMAL** - Standard convoy speed
-- **FULL** - Maximum configured speed
+- **UNCHANGED**: no speed restrictions
+- **LIMITED**: restricted speed
+- **NORMAL**: standard convoy speed
+- **FULL**: maximum configured speed
 
 ## Behaviour Modes
 
-- **AWARE** - Standard aware behaviour
-- **pushThroughContact** - Attempt to push through when engaged
+- **AWARE**: standard aware behaviour
+- **pushThroughContact**: try to push through when engaged
 
 ## How It Works
 
-**Setup Phase:**
-1. Vehicles and crews have simulation disabled initially
+Setup phase:
+1. Vehicles and crews start with simulation disabled
 2. Hit event handlers are added to detect contact
-3. Convoy waits for activation condition
+3. The convoy waits for the activation condition
 
-**Activation Phase:**
-1. Simulation enabled on vehicles and drivers
-2. Convoy begins movement along route
+Activation phase:
+1. Simulation is enabled on vehicles and drivers
+2. The convoy moves off along its route
 
-**Contact Phase:**
-1. When hit (damage > 0.25 from enemy), contact is triggered
+Contact phase:
+1. A hit from an enemy dealing damage > 0.25 triggers contact
 2. All vehicles stop (fuel depleted)
-3. Non-gunner crew dismount and move to cover
-4. Gunners remain in vehicles
+3. Crew other than gunners dismount and move to cover
+4. Gunners stay in their vehicles
 
-**Post-Contact Phase:**
+Post-contact phase:
 1. The global CBA event `rc_convoy_contacted` is raised with `[module, vehicles]`
-2. After 2 minutes, groups execute LAMBS task rush, staggered 30 seconds apart, to simulate the enemy retaking the initiative
-3. After 30 minutes, vehicles added to garbage collection
+2. After 2 minutes, groups run LAMBS task rush 30 seconds apart, simulating the enemy retaking the initiative
+3. After 30 minutes, vehicles are added to garbage collection
 
 ## Code Examples
 
-**Simple Activation Variable:**
+Simple activation variable:
 ```sqf
 // In init.sqf or trigger:
 activateConvoy = true;
 ```
 
-**Custom Contact Response:**
+Custom contact response:
 ```sqf
 // In init.sqf
 ["rc_convoy_contacted", {
@@ -86,7 +86,7 @@ activateConvoy = true;
 }] call CBA_fnc_addEventHandler;
 ```
 
-**Trigger-Based Activation:**
+Trigger-based activation:
 ```sqf
 // In the "Activation Code" field:
 triggerActivated convoyStartTrigger
@@ -96,34 +96,34 @@ triggerActivated convoyStartTrigger
 
 1. Place convoy vehicles along a road
 2. Place and configure the Convoy module
-3. Sync vehicles to module (order matters - first synced = lead)
-4. Set activation to a variable: `convoyStart`
-5. Place a trigger near ambush point that sets: `convoyStart = true;`
+3. Synchronise vehicles to the module in order (first synced is the lead)
+4. Set Activation Code to a variable: `convoyStart`
+5. Place a trigger near the ambush point that sets `convoyStart = true;`
 6. Listen for `rc_convoy_contacted` for mission-specific responses
 
 ## Tips
 
-- Sync vehicles in convoy order (lead vehicle first)
-- Give the travel waypoint to just the lead vehicle and nothing else
+- Synchronise vehicles in convoy order (lead vehicle first)
+- Give the travel waypoint to the lead vehicle only
 - Place vehicles on roads with clear paths
-- Dismounted infantry should be in separate groups from the vehicle crews
-- Adjust separation based on vehicle size (trucks need more space) - vehicles too close together can have unintended effects
+- Keep dismounted infantry in separate groups from the vehicle crews
+- Adjust separation to vehicle size (trucks need more space). Vehicles too close together can have unintended effects
 
 ## Troubleshooting
 
 **Convoy not starting:**
 - Check activation condition syntax
-- Verify the activation variable is being set
-- Ensure vehicles have crews assigned
-- Give the convoy a decent lead time - AI can misbehave and take a while to get into position
+- Check the activation variable is being set
+- Make sure vehicles have crews assigned
+- Give the convoy a decent lead time, as AI can misbehave and take a while to get into position
 
 **Vehicles not following properly:**
 - Move problematic vehicles ahead using Zeus
-- **NEVER** remote control convoy units - changing locality breaks the script entirely
+- **Never** remote control convoy units. Changing locality breaks the script entirely
 
 **Vehicles colliding:**
-- Increase convoy separation value
-- Reduce max speed for tight roads
+- Increase Convoy Separation
+- Reduce Max Speed for tight roads
 
 **Crew not dismounting:**
 - Contact detection requires damage > 0.25

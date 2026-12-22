@@ -2,18 +2,18 @@
 
 ## Overview
 
-The AI Common system provides global configuration settings for all AI-related systems in the Reaper Crew Assets Pack. These settings define the opposition faction, unit pools for different troop types, skill levels, and vehicle classes used by the reinforcements and other AI systems.
+AI Common holds the global settings for every AI system in the Reaper Crew Assets Pack: the opposition faction, unit pools for each troop type, skill levels, and the vehicle classes used by reinforcements and other AI systems.
 
 ## Quick Start
 
 1. Open CBA Settings (`Options > Addon Options`)
-2. Navigate to **Reaper Crew - AI Common**
+2. Go to **Reaper Crew - AI Common**
 3. Configure the opposition faction and unit classnames
 4. Save settings in the **Mission** tab
 
 ## CBA Settings Reference
 
-All settings are configured via `Options > Addon Options > Reaper Crew - AI Common`.
+All settings are under `Options > Addon Options > Reaper Crew - AI Common`.
 
 ### 1. Global AI Settings
 
@@ -21,10 +21,10 @@ All settings are configured via `Options > Addon Options > Reaper Crew - AI Comm
 |---------|--------------|------|---------|-------------|
 | Opposition Faction | `reaperCrew_reinforcements_side` | List | WEST | The side that AI will spawn as (EAST, WEST, INDEPENDENT) |
 
-**Faction Options:**
-- `EAST` - OPFOR (Index 0)
-- `WEST` - BLUFOR (Index 1) - Default
-- `INDEPENDENT` - Independent (Index 2)
+Faction options:
+- `EAST`: OPFOR (Index 0)
+- `WEST`: BLUFOR (Index 1), default
+- `INDEPENDENT`: Independent (Index 2)
 
 ### 2. Infantry Settings
 
@@ -36,7 +36,7 @@ All settings are configured via `Options > Addon Options > Reaper Crew - AI Comm
 | Elite Troops | `reaperCrew_reinforcements_eliteTroops` | `O_Soldier_F,O_Soldier_AR_F,...` |
 | Special Forces | `reaperCrew_reinforcements_specialForces` | `O_Soldier_F,O_Soldier_AR_F,...` |
 
-**Format:** Comma-separated list of unit classnames (no spaces).
+Format: comma-separated unit classnames, no spaces.
 
 #### Skill Settings
 
@@ -88,19 +88,19 @@ _eliteSkill = reaperCrew_reinforcements_eliteTroopsDifficulty / 100;
 
 ### Custom Unit Pool Configuration
 
-To configure custom unit pools for a specific mod (e.g., RHS):
+Example unit pools for a specific mod (e.g. RHS):
 
-**Regular Troops (RHS Russian):**
+Regular Troops (RHS Russian):
 ```
 rhs_msv_rifleman,rhs_msv_at,rhs_msv_grenadier,rhs_msv_machinegunner,rhs_msv_marksman,rhs_msv_medic
 ```
 
-**Elite Troops (RHS VDV):**
+Elite Troops (RHS VDV):
 ```
 rhs_vdv_rifleman,rhs_vdv_at,rhs_vdv_grenadier,rhs_vdv_machinegunner,rhs_vdv_marksman,rhs_vdv_medic
 ```
 
-**Heavy Armour (RHS):**
+Heavy Armour (RHS):
 ```
 rhs_t80um,rhs_t90_tv,rhs_t72bc_tv
 ```
@@ -119,10 +119,10 @@ rhs_t80um,rhs_t90_tv,rhs_t72bc_tv
 
 The AI Common settings are used by:
 
-- **Reinforcements System** - For spawning infantry and vehicles
-- **Garrison Module** - Uses unit pools for building occupation
-- **Patrol Module** - Uses unit pools for area patrols
-- **Marauding Modules** - Uses fire support vehicle pools
+- Reinforcements System: spawning infantry and vehicles
+- Garrison Module: unit pools for building occupation
+- Patrol Module: unit pools for area patrols
+- Marauding Modules: fire support vehicle pools
 
 ## Troubleshooting
 
@@ -130,9 +130,9 @@ The AI Common settings are used by:
 - Verify `reaperCrew_reinforcements_side` matches your mission's enemy faction
 
 ### Units not spawning
-- Check that classnames are valid (no typos)
-- Verify the addon providing the units is loaded
+- Check classnames are valid (no typos)
+- Check the addon providing the units is loaded
 - Use Arsenal's export function to get correct classnames
 
 ### Performance Issues
-- Avoid using overly complex units with many attachments
+- Avoid overly complex units with many attachments

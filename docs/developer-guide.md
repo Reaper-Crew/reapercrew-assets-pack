@@ -2,14 +2,14 @@
 
 ## Preface
 
-This guide will show you how to build a local copy of the Reaper Crew Assets pack to allow for local development. We'll be making the following assumptions:
+This guide shows how to build a local copy of the Reaper Crew Assets pack for development. It assumes:
 
 * You have Git & Mikero's tools installed
 * You're happy to use the command line
 * You have your P: drive configured
-* You may need to create some stub files to account for missing model files in order to get the PBOs to actually build.
+* You may need stub files for missing models before the PBOs will build.
 
-Start by opening a `Command Prompt` window and navigate to your P: drive and create a directory to download the assets pack
+Open a `Command Prompt` window, go to your P: drive and create the directories:
 
 ```powershell
 P:
@@ -17,7 +17,7 @@ mkdir P:\RC_Assets_Pack P:\RC_Assets_Pack_CUP P:\RC_Assets_Pack_CUP_TERRAINS P:\
 mkdir P:\@ASSETS_PACK P:\@ASSETS_PACK_CUP P:\@ASSETS_PACK_CUP_TERRAINS P:\@ASSETS_PACK_CWR3
 ```
 
-Then clone the repository into that directory:
+Clone the repositories into them:
 
 ```powershell
 git clone https://github.com/Reaper-Crew/reapercrew-assets-pack.git P:\RC_Assets_Pack
@@ -26,30 +26,30 @@ git clone https://github.com/Reaper-Crew/reapercrew-assets-pack-cup-terrains.git
 git clone https://github.com/Reaper-Crew/reapercrew-assets-pack-cwr3.git P:\RC_Assets_Pack_CWR3
 ```
 
-In the root of the directory you'll find a file called `build_all.ps1`, use of this file is optional but it'll allow you to convert texture files from `.tga` to `.paa` and build all of the PBOs with a single command (it currently just builds the main assets pack by default, but that can be changed using the variables).
+The repository root contains `build_all.ps1`. It is optional, and converts `.tga` textures to `.paa` and builds all of the PBOs in one command. By default it builds only the main assets pack; the variables change this.
 
-If you open the file in your text editor of choice and modify the following variables to point to the EXE of the imageToPAA tool (part of the A3 Tools set) & to PBOProject which will be wherever you've installed Mikero's tools
+Open the file in a text editor and point these variables to the imageToPAA EXE (part of the A3 Tools set) and the PBOProject EXE (in your Mikero's tools install):
 
 ```powershell
 $imageToPaa = '<imagetoPAA EXE>'
 $pboProject = '<PBOProject EXE>'
 ```
 
-Once you've updated the variables, you can either run the script from the command line with:
+Then run the script from the command line:
 
 ```powershell
 .\build_all.ps1
 ```
 
-or by double clicking on the script in the explorer window.
+or double-click it in Explorer.
 
 ## Code Conventions
 
-To keep configuration consistent, we should subscribe to a few basic rules:
+To keep configuration consistent:
 
-* Use `reaperCrew` to start classnames instead of `RC` or anything else
-* All folders need to have a `$PBOPREFIX$.txt` file.
-* Only inherit from or reference assets from base game, or from any one of the approved dependencies (see below)
+* Start classnames with `reaperCrew`, not `RC` or anything else
+* Every folder needs a `$PBOPREFIX$.txt` file.
+* Only inherit from or reference base game assets or the approved dependencies (below)
 
 ## Approved Dependencies
 

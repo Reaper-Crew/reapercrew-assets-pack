@@ -1,6 +1,6 @@
 # Mission Maker Quick Reference
 
-A condensed guide for rapidly setting up Reaper Crew Assets Pack systems.
+A condensed guide to setting up Reaper Crew Assets Pack systems.
 
 ---
 
@@ -23,7 +23,7 @@ Before starting, configure these in `Options > Addon Options`:
 - [ ] Set deliverable vehicles list
 - [ ] Set permitted groups for vehicle delivery
 
-**Important:** Save all settings in the **Mission** tab!
+**Important:** Save all settings in the **Mission** tab.
 
 ---
 
@@ -35,7 +35,7 @@ Before starting, configure these in `Options > Addon Options`:
 
 1. Place **Infantry Spawnpoint** modules at spawn locations (2km from objective)
 2. Place **Infantry - Foot Mobile** module at objective
-3. (Optional) Synchronize spawnpoints to module for dedicated sources
+3. (Optional) Synchronise spawnpoints to the module for dedicated sources
 4. Configure: Reinforcement Count, Zone Ceiling, Troop Types
 
 ### Motorised Reinforcements
@@ -62,7 +62,7 @@ Before starting, configure these in `Options > Addon Options`:
 
 1. Place **Marine Spawnpoint** at water spawn location
 2. Place **Marine LZ** modules at beach landing points
-3. Synchronize Marine LZ modules → Marine Spawnpoint
+3. Synchronise Marine LZ modules → Marine Spawnpoint
 4. Place **Infantry - Marine** module at objective
 
 ### Persistent Vehicle Threat
@@ -77,7 +77,7 @@ Before starting, configure these in `Options > Addon Options`:
 
 ### Building Garrison
 
-**Goal:** AI defending buildings.
+**Goal:** AI defend buildings.
 
 1. Place **Garrison Area** module
 2. Resize area to cover target buildings
@@ -87,7 +87,7 @@ Before starting, configure these in `Options > Addon Options`:
 
 ### Area Patrol
 
-**Goal:** AI groups patrolling an area.
+**Goal:** AI groups patrol an area.
 
 1. Place **Patrol Area** module
 2. Resize area to cover the patrol ground
@@ -100,7 +100,7 @@ Before starting, configure these in `Options > Addon Options`:
 
 1. Place static weapons with AI gunners
 2. Place **Suppress Position** module
-3. Synchronize gunners → module
+3. Synchronise gunners → module
 4. Resize trigger area as needed
 
 ### Surrender Scenario
@@ -132,7 +132,7 @@ Before starting, configure these in `Options > Addon Options`:
 
 ### Timed Task
 
-**Goal:** Configurable countdown timer with status variables.
+**Goal:** Countdown timer with status variables.
 
 1. Place **Timed Task** module
 2. Configure timer duration and variable names
@@ -144,7 +144,7 @@ Before starting, configure these in `Options > Addon Options`:
 
 1. Place vehicles with crews on road
 2. Place **Convoy** module
-3. Synchronize vehicles → module (order = convoy order)
+3. Synchronise vehicles → module (order = convoy order)
 4. Set activation condition variable
 5. Configure speed, separation, contact behaviour
 
@@ -156,7 +156,7 @@ Before starting, configure these in `Options > Addon Options`:
 
 1. Place cargo container (any object)
 2. Place **Resupply Point** module
-3. Synchronize module → object
+3. Synchronise module → object
 4. Configure crate contents in CBA Settings
 
 Crates are moved with ACE dragging (only the medical crate can also be carried).
@@ -172,7 +172,7 @@ Crates are moved with ACE dragging (only the medical crate can also be carried).
 
 1. Place vehicle (truck, APC, etc.)
 2. Place **Respawn Vehicle** module
-3. Synchronize vehicle → module
+3. Synchronise vehicle → module
 4. Enable supply refresh if desired
 
 ---
@@ -182,7 +182,7 @@ Crates are moved with ACE dragging (only the medical crate can also be carried).
 ### Loadout Laptop
 
 1. Place **Loadout Laptop** object (Reaper Crew > Player in Eden)
-2. Players use ACE interact for the built-in Save Loadout and Self Heal actions - no modules or framework needed
+2. Players use ACE interact for the built-in Save Loadout and Self Heal actions; no modules or framework needed
 
 ---
 
@@ -224,7 +224,7 @@ Crates are moved with ACE dragging (only the medical crate can also be carried).
 
 ## Activation Distances
 
-Default outer zone (activation) and inner exclusion zone per spawnpoint. The outer zone comes from the module's drawn area, so these are the defaults when the area is left untouched.
+Default outer (activation) and inner (exclusion) zones per spawnpoint. The outer zone comes from the module's drawn area; these are the defaults for an untouched area.
 
 | Spawnpoint Type | Outer Zone (default) | Inner Zone (default) |
 |-----------------|----------------------|----------------------|
@@ -248,7 +248,7 @@ Spawnpoints can also be made **Capturable** (permanently disabled once a player 
 
 ### Convoy
 - Max Speed: 40 km/h
-- Separation: 35 meters
+- Separation: 35 metres
 
 ---
 
@@ -256,15 +256,15 @@ Spawnpoints can also be made **Capturable** (permanently disabled once a player 
 
 ### Units Not Spawning
 1. Check CBA faction setting matches unit classnames
-2. Verify spawnpoint is within activation distance
-3. Confirm zone ceiling not exceeded (the count includes all humanoids in the zone - players and civilians too - plus the module's own reinforcements still inbound)
+2. Verify the spawnpoint is within activation distance
+3. Confirm the zone ceiling is not exceeded (the count includes all humanoids in the zone, players and civilians included, plus the module's own reinforcements still inbound)
 4. Check pause settings are OFF
 5. Verify spawnpoint conditions are met
 
 ### Convoy Not Moving
 1. Check activation condition returns true
 2. Verify vehicles have crews assigned
-3. Ensure vehicles are synchronized to module
+3. Ensure vehicles are synchronised to the module
 
 ### Vehicle Delivery Fails
 1. Verify group is in permitted list
@@ -335,10 +335,10 @@ myMissionVariable
 
 ## Documentation Links
 
-- [AI Common](systems/ai/ai-common.md) - Faction and unit pool configuration
-- [AI Mechanics](systems/ai/ai-mechanics.md) - Overview with links to [Garrison](systems/ai/garrison.md), [Patrol](systems/ai/patrol.md), [Suppress](systems/ai/suppress-position.md), [Convoy](systems/ai/convoy.md), [Unlimited Ammo](systems/ai/unlimited-ammo.md), [Surrender Area](systems/ai/surrender-area.md)
-- [Ambience](systems/ambience/ambience-system.md) - Ambient CAS strikes
-- [Mission Mechanics](systems/mission-mechanics/mission-mechanics-system.md) - Interaction Objectives, Timed Tasks
-- [Reinforcements](systems/reinforcements/reinforcements-system.md) - Overview with links to [Spawnpoints](systems/reinforcements/spawnpoints.md), [Foot Mobile](systems/reinforcements/foot-mobile.md), [Motorised](systems/reinforcements/motorised.md), [Helicopter](systems/reinforcements/helicopter.md), [Marine](systems/reinforcements/marine.md), [Streamer](systems/reinforcements/streamer.md), [Marauding](systems/reinforcements/marauding.md)
-- [Logistics](systems/logistics/logistics-system.md) - Resupply and delivery
-- [Player Management](systems/player/player-management.md) - Loadouts and ACRE
+- [AI Common](systems/ai/ai-common.md): Faction and unit pool configuration
+- [AI Mechanics](systems/ai/ai-mechanics.md): Overview with links to [Garrison](systems/ai/garrison.md), [Patrol](systems/ai/patrol.md), [Suppress](systems/ai/suppress-position.md), [Convoy](systems/ai/convoy.md), [Unlimited Ammo](systems/ai/unlimited-ammo.md), [Surrender Area](systems/ai/surrender-area.md)
+- [Ambience](systems/ambience/ambience-system.md): Ambient CAS strikes
+- [Mission Mechanics](systems/mission-mechanics/mission-mechanics-system.md): Interaction Objectives, Timed Tasks
+- [Reinforcements](systems/reinforcements/reinforcements-system.md): Overview with links to [Spawnpoints](systems/reinforcements/spawnpoints.md), [Foot Mobile](systems/reinforcements/foot-mobile.md), [Motorised](systems/reinforcements/motorised.md), [Helicopter](systems/reinforcements/helicopter.md), [Marine](systems/reinforcements/marine.md), [Streamer](systems/reinforcements/streamer.md), [Marauding](systems/reinforcements/marauding.md)
+- [Logistics](systems/logistics/logistics-system.md): Resupply and delivery
+- [Player Management](systems/player/player-management.md): Loadouts and ACRE

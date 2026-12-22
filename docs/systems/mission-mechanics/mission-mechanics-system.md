@@ -2,14 +2,14 @@
 
 ## Overview
 
-The Mission Mechanics System provides mission makers with reusable, zero-scripting modules for common objective patterns. Rather than writing bespoke SQF for every "hold action to complete objective" or "wait X seconds for a task to finish" scenario, these modules handle the full lifecycle - from player interaction to global variable broadcasting - through Eden attributes alone.
+The Mission Mechanics System provides modules for common objectives such as "hold action to complete objective" or "wait X seconds for a task to finish". Everything from player interaction to broadcasting global variables is set up through Eden attributes, with no scripting.
 
-The system currently provides two modules:
+There are two modules:
 
-- **Interaction Objective** - adds a hold action to synchronised objects that sets a global variable on completion
-- **Timed Task** - waits for a start signal, runs a timer, and sets completion variables when finished
+- **Interaction Objective**: adds a hold action to synchronised objects that sets a global variable on completion
+- **Timed Task**: waits for a start signal, runs a timer, and sets completion variables when finished
 
-Both modules communicate via global variables (`missionNamespace setVariable` with `publicVariable`), making them easy to chain together and integrate with triggers, tasks, and other framework systems.
+Both modules communicate through global variables (`missionNamespace setVariable` with `publicVariable`), so they chain easily with each other, triggers, tasks and other framework systems.
 
 ## Quick Start
 
@@ -34,7 +34,7 @@ Both modules communicate via global variables (`missionNamespace setVariable` wi
 |-------------|-----------|
 | Interaction Objective | `reaperCrew_moduleInteractionObjective` |
 
-Adds a BIS hold action to all synchronised objects. When a player completes the hold action, a global variable is set to `true` and broadcast to all machines. This is the building block for objectives like "download intel", "plant explosives", "activate the radio", "search the body", etc.
+Adds a BIS hold action to all synchronised objects. When a player completes the hold action, a global variable is set to `true` and broadcast to all machines. Use it for objectives like "download intel", "plant explosives", "activate the radio" or "search the body".
 
 ### Attributes
 
@@ -58,7 +58,7 @@ Adds a BIS hold action to all synchronised objects. When a player completes the 
 4. When a player completes the hold action:
    - The completion variable is set to `true` on all machines
    - A log message is written to RPT with the variable name and player name
-5. The hold action remains on the object after completion - if you need to remove it, use a condition that checks the completion variable (e.g. `!(missionNamespace getVariable ['myVar', false])`)
+5. The hold action stays on the object after completion. To remove it, use a condition that checks the completion variable (e.g. `!(missionNamespace getVariable ['myVar', false])`)
 
 ### Eden Setup - Step by Step
 
@@ -80,11 +80,11 @@ Create a trigger with the condition:
 obj1_intelDownloaded
 ```
 
-The trigger activates when the player completes the interaction, allowing you to chain objectives, spawn reinforcements, display notifications, etc.
+The trigger activates when a player completes the interaction. Use it to chain objectives, spawn reinforcements, display notifications, etc.
 
 ### Chaining with Timed Task
 
-A common pattern is: player interacts with an object to start a timed process (e.g. downloading data). Set the Interaction Objective's **Completion Variable** to the same value as the Timed Task's **Start Variable**:
+To have an interaction start a timed process (e.g. downloading data), set the Interaction Objective's **Completion Variable** to the same value as the Timed Task's **Start Variable**:
 
 - Interaction Objective → Completion Variable: `"obj1_downloadStarted"`
 - Timed Task → Start Variable: `"obj1_downloadStarted"`
@@ -109,7 +109,7 @@ This hides the action from all players once any player completes it.
 |-------------|-----------|
 | Timed Task | `reaperCrew_moduleTimedTask` |
 
-Implements a server-side timer that waits for a start signal, runs for a configured duration, and sets variables at each stage. Optionally broadcasts progress percentages to all players via side chat. Useful for "defend this position for 5 minutes", "wait for the download to complete", "hold the area until extraction arrives", etc.
+A server-side timer that waits for a start signal, runs for a set duration and sets variables at each stage. It can also broadcast progress percentages to all players via system chat. Use it for "defend this position for 5 minutes", "wait for the download to complete", "hold the area until extraction arrives", etc.
 
 ### Attributes
 
@@ -118,7 +118,7 @@ Implements a server-side timer that waits for a start signal, runs for a configu
 | Start Variable | String | *(empty)* | **Required.** Global variable name that triggers the timer when set to `true`. The module polls for this variable every second. |
 | In-Progress Variable | String | *(empty)* | **Required.** Global variable name set to `true` while the timer is running, and `false` when done. |
 | Completed Variable | String | *(empty)* | **Required.** Global variable name set to `true` when the timer finishes. Must not clash with engine commands (e.g. use `"obj1_completed"` not `"taskCompleted"`). |
-| Duration (s) | Number | `300` | How long the task runs for in seconds. |
+| Duration (s) | Number | `300` | Task length in seconds. |
 | Broadcast Progress | Boolean | `true` | When enabled, announces progress percentage to all players via `systemChat` every 60 seconds. |
 | Broadcast Message | String | `"Task progress"` | Prefix for the progress message. The format is: `"<message>: <percent>% complete"` (e.g. `"Download progress: 45% complete"`). |
 
@@ -127,7 +127,7 @@ Implements a server-side timer that waits for a start signal, runs for a configu
 1. On mission start (server only), the module reads its attributes and validates:
    - All three variable names (start, in-progress, completed) must be non-empty
 2. **In-Progress** and **Completed** variables are initialised to `false` on all machines
-3. The **Start Variable** is NOT initialised - it must be created externally (e.g. by a trigger, interaction objective, or script)
+3. The module does not initialise the **Start Variable**. Set it externally (e.g. from a trigger, interaction objective or script)
 4. The module polls every second, waiting for the start variable to exist and be `true`
 5. When the start variable becomes `true`:
    - The in-progress variable is set to `true` on all machines
@@ -208,7 +208,7 @@ A "hold the area" objective using the Timed Task on its own:
    - On Activation: spawn or unhide the extraction helicopter and update the task
 4. Use `extraction_inbound` to drive pressure while the timer runs, for example as the Additional Condition on a [reinforcement module](../reinforcements/reinforcements-system.md) so enemy waves only flow while the players are holding the LZ
 
-Result: When players reach the LZ the ten minute countdown starts with ETA updates every minute, enemy pressure builds while it runs, and the extraction arrives when the timer completes.
+Result: When players reach the LZ the ten-minute countdown starts with ETA updates every minute, enemy pressure builds while it runs, and the extraction arrives when the timer completes.
 
 ---
 
@@ -216,7 +216,7 @@ Result: When players reach the LZ the ten minute countdown starts with ETA updat
 
 ### Starting a Timed Task from Script
 
-If you need to trigger the timer from SQF rather than from an Interaction Objective:
+To start the timer from SQF:
 
 ```sqf
 // Start the timer by setting the start variable
@@ -253,7 +253,7 @@ Show the action only when no enemies are within 50m of the object:
 
 ### Multiple Objects, One Objective
 
-Synchronise multiple objects to a single Interaction Objective module. Any one of the objects can be interacted with to complete the objective - useful for "search any of these crates" scenarios.
+Synchronise multiple objects to one Interaction Objective module. Interacting with any of them completes the objective, which suits "search any of these crates" objectives.
 
 ```
 Module ──sync──> Laptop_1
@@ -267,13 +267,13 @@ Any player completing the hold action on any of the three laptops sets the compl
 
 ## Important Notes
 
-- **Server only** - both modules run their logic exclusively on the server. Hold actions are added to clients via `remoteExec` with JIP.
-- **Variable naming** - completion and state variable names **must not clash with engine commands or BIS functions**. For example, do not use `"taskCompleted"` or `"isPlayer"` as variable names. Use prefixed names like `"obj1_completed"` or `"mission_hackDone"`.
-- **Variable scope** - all variables are set in `missionNamespace` with global broadcast (`publicVariable`). They are accessible from any machine at any time after being set.
-- **Start variable ownership** - the Timed Task module does not create or initialise the start variable. It must be set externally. This is by design, allowing the start signal to come from any source (interaction objective, trigger, script, Zeus, etc.).
-- **One-shot completion** - the Interaction Objective sets the variable to `true` once. There is no built-in mechanism to reset it. If you need a repeatable interaction, manage the variable reset in your own script.
-- **Progress timing** - the Timed Task uses `CBA_missionTime` for elapsed time calculation, which pauses when the mission is paused. Progress broadcasts occur every 60 seconds regardless of task duration.
-- **Hold action proximity** - the Interaction Objective enforces a 3m proximity check on the hold action's progress condition. Players must remain within 3m of the object for the entire hold duration.
+- Both modules run their logic on the server only. Hold actions are added to clients via `remoteExec` with JIP.
+- Completion and state variable names must not clash with engine commands or BIS functions. For example, do not use `"taskCompleted"` or `"isPlayer"`. Use prefixed names like `"obj1_completed"` or `"mission_hackDone"`.
+- All variables are set in `missionNamespace` with global broadcast (`publicVariable`), so any machine can read them once set.
+- The Timed Task module does not create or initialise the start variable. Set it externally, from any source (interaction objective, trigger, script, Zeus, etc.).
+- The Interaction Objective sets its variable to `true` once and has no reset. For a repeatable interaction, reset the variable in your own script.
+- The Timed Task measures elapsed time with `CBA_missionTime`, which pauses when the mission is paused. Progress broadcasts every 60 seconds whatever the task duration.
+- The Interaction Objective's hold action has a 3m proximity check on its progress condition. Players must stay within 3m of the object for the whole hold.
 
 ---
 
@@ -283,37 +283,37 @@ Any player completing the hold action on any of the three laptops sets the compl
 
 #### Hold Action Not Appearing
 
-- **Check synchronisation** - the module must be synchronised to at least one object. An error is logged to RPT if no objects are synchronised.
-- **Check completion variable** - the variable name must not be empty. An error is logged to RPT if it is missing.
-- **Check condition** - if you set a custom condition, verify it returns `true`. Test with the default (`"true"`) first.
-- **Check distance** - the player must be within 3m of the object for the hold action to appear.
-- **Check RPT** - look for `"Interaction Objective initialised"` to confirm the module started correctly.
+- The module must be synchronised to at least one object. If none are, an error is logged to RPT.
+- **Completion Variable** must not be empty. If it is, an error is logged to RPT.
+- A custom **Condition** must return `true`. Test with the default (`"true"`) first.
+- The player must be within 3m of the object for the hold action to appear.
+- Look for `"Interaction Objective initialised"` in the RPT to confirm the module started.
 
 #### Variable Not Being Set
 
-- **Check RPT** - look for `"Interaction objective complete"` messages. If present, the variable is being set.
-- **Check variable name** - ensure the variable name in your trigger/script matches exactly (case-sensitive) what is configured in the module.
-- **Check for clashes** - if the variable name matches an engine command, `missionNamespace setVariable` may behave unexpectedly.
+- Look for `"Interaction objective complete"` in the RPT. If present, the variable is being set.
+- The variable name in your trigger or script must exactly match (case-sensitive) the one in the module.
+- If the variable name matches an engine command, `missionNamespace setVariable` may behave unexpectedly.
 
 ### Timed Task
 
 #### Timer Not Starting
 
-- **Check start variable** - the start variable must be set to `true` on the server. If it is set only locally, the server will not detect it.
-- **Check variable names** - all three variable names (start, in-progress, completed) must be non-empty. An error is logged to RPT if any are missing.
-- **Check RPT** - look for `"Timed Task initialised"` to confirm the module loaded, and `"Timed Task started"` to confirm the timer began.
+- The start variable must be set to `true` on the server. The server does not detect a variable set only locally.
+- All three variable names (start, in-progress, completed) must be non-empty. If any are missing, an error is logged to RPT.
+- Look for `"Timed Task initialised"` in the RPT to confirm the module loaded, and `"Timed Task started"` to confirm the timer began.
 
 #### Progress Not Broadcasting
 
-- **Check Broadcast Progress** - ensure the checkbox is enabled in the module attributes.
-- **Check duration vs interval** - progress broadcasts every 60 seconds. If the task duration is less than 60 seconds, only the "Started" and "Complete" messages will appear.
+- Make sure **Broadcast Progress** is enabled in the module attributes.
+- Progress broadcasts every 60 seconds. A task shorter than 60 seconds shows only the "Started" and "Complete" messages.
 
 #### Timer Completing Instantly
 
-- **Check duration** - ensure the Duration attribute is set to a positive number in seconds, not minutes.
+- **Duration** must be a positive number in seconds, not minutes.
 
 ### General
 
 #### Variables Not Accessible on Clients
 
-- Both modules use `missionNamespace setVariable [_var, _value, true]` which broadcasts via `publicVariable`. If a client cannot read the variable, check for JIP timing - the variable is set once and broadcast; JIP clients joining after the broadcast receive the current value because `missionNamespace` variables with `publicVariable` persist for JIP.
+- Both modules use `missionNamespace setVariable [_var, _value, true]`, which broadcasts via `publicVariable`. If a client cannot read the variable, check JIP timing. The variable is set once and broadcast, and clients joining later still receive the current value because `missionNamespace` variables with `publicVariable` persist for JIP.
