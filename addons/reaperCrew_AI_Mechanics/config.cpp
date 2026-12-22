@@ -43,9 +43,11 @@ class CfgFunctions
 			class activateSuppressPosition{};
 			class activateGarrisonModule{};
 			class remoteGarrisonSpawn{};
+			class remoteGarrisonCrewSpawn{};
 			class initConvoySetup{};
 			class activateConvoySetup{};
 			class initUnlimitedAmmo{};
+			class applyUnlimitedAmmo{};
 			class initSurrenderArea{};
 			class activateSurrenderArea{};
 		};
@@ -151,6 +153,30 @@ class CfgVehicles
 				tooltip = "Minimum distance in metres between garrison positions within the same building. Prevents AI clustering.";
 				control = "Edit";
 				defaultValue = "3";
+			};
+			class crewStaticTurrets: Checkbox {
+				displayName = "Crew Static Turrets";
+				property = "crewStaticTurrets";
+				typeName = "BOOL";
+				tooltip = "Puts a gunner in every static weapon in the area with a free gunner seat";
+				control = "Checkbox";
+				defaultValue = "true";
+			};
+			class crewVehicles: Checkbox {
+				displayName = "Crew Vehicles";
+				property = "crewVehicles";
+				typeName = "BOOL";
+				tooltip = "Puts a gunner in the main gunner seat of every armed vehicle in the area with a free gunner seat";
+				control = "Checkbox";
+				defaultValue = "true";
+			};
+			class crewUnlimitedAmmo: Checkbox {
+				displayName = "Unlimited Ammo";
+				property = "crewUnlimitedAmmo";
+				typeName = "BOOL";
+				tooltip = "Gives every turret and vehicle crewed by this module unlimited ammo";
+				control = "Checkbox";
+				defaultValue = "true";
 			};
 			class codeOnSpawnGroup: Edit {
 				displayName = "Code on spawn";

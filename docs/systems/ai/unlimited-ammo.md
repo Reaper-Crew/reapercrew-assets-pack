@@ -10,6 +10,8 @@ Part of the [AI Mechanics System](ai-mechanics.md). Found in Eden under `Systems
 
 The Unlimited Ammo module gives synchronised vehicles infinite ammunition. Ammo is replenished instantly after each shot via a Fired event handler.
 
+The [Garrison Area](garrison.md) module can apply the same unlimited ammo to the turrets and vehicles it crews.
+
 ## Quick Start
 
 1. Place the **Unlimited Ammo** module in Eden Editor

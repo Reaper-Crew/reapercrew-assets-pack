@@ -8,7 +8,7 @@ Part of the [AI Mechanics System](ai-mechanics.md). Found in Eden under `Systems
 
 ## Overview
 
-The Garrison Area module automatically spawns AI units and places them in nearby buildings. Units are distributed across buildings with one group per building, and skill levels are automatically applied based on the troop type selected (configured via CBA settings in [AI Common](ai-common.md)).
+The Garrison Area module automatically spawns AI units and places them in nearby buildings. It can also put a gunner in the static weapons and vehicles inside its area. Units are distributed across buildings with one group per building, and skill levels are automatically applied based on the troop type selected (configured via CBA settings in [AI Common](ai-common.md)).
 
 ## Quick Start
 
@@ -29,20 +29,24 @@ The Garrison Area module automatically spawns AI units and places them in nearby
 | Min Units Per Building | `minUnitsPerBuilding` | Number | 4 | Buildings with fewer valid positions are skipped |
 | Max Units Per Building | `maxUnitsPerBuilding` | Number | 10 | Caps the number of units placed in any single building |
 | Min Position Distance | `minPositionDistance` | Number | 3 | Minimum distance (metres) between positions within a building |
-| Code on Spawn | `codeOnSpawn` | String | `"true"` | Custom SQF code executed when each building group spawns |
+| Crew Static Turrets | `crewStaticTurrets` | Checkbox | true | Put a gunner in every static weapon in the area with a free gunner seat |
+| Crew Vehicles | `crewVehicles` | Checkbox | true | Put a gunner in the main gunner seat of every armed vehicle in the area with a free gunner seat |
+| Unlimited Ammo | `crewUnlimitedAmmo` | Checkbox | true | Give every turret and vehicle crewed by the module unlimited ammo |
+| Code on Spawn | `codeOnSpawn` | String | `"true"` | Custom SQF code executed when each building group or gunner group spawns |
 
 ## Area Configuration
 
 - Default area: 5m x 5m
 - Use the area tool to resize and reshape the garrison zone
-- Buildings within the area will be considered for occupation
+- Every building with positions inside the area is considered, including at the ends and corners of long or rotated areas
+- Static weapons and vehicles inside the area are crewed when the matching option is on
 
 ## How It Works
 
 1. Module initialises on server and waits for a synchronised trigger to activate (if one exists)
-2. Finds all buildings in the configured area using LAMBS
-3. Filters buildings with valid interior positions (ceiling check)
-4. Groups positions by building
+2. Finds all buildings that reach into the configured area using LAMBS
+3. Keeps the positions inside the area that have a ceiling above them
+4. Counts each position towards the building it belongs to
 5. Filters positions within each building by minimum distance to prevent clustering
 6. Applies per-building min/max limits (skips buildings below minimum, caps at maximum)
 7. Respects the global max unit count across all buildings
@@ -50,6 +54,9 @@ The Garrison Area module automatically spawns AI units and places them in nearby
 9. Each unit is assigned a random stance (UP/MIDDLE) with pathfinding disabled
 10. Skill is automatically set based on the troop type (Regular/Elite/SF) from CBA settings
 11. Groups are marked for engine auto-deletion once every member is dead, so empty groups never accumulate towards the per-side group limit
+12. When Crew Static Turrets or Crew Vehicles is on, each static weapon or vehicle in the area gets one gunner in its main gunner seat, in its own group, dispatched after the buildings and staggered the same way. Only free seats are filled, and vehicles with no armed gunner seat are left alone. Driver, commander and cargo seats stay empty
+13. Turret gunners do not count towards Max Units and use the same troop type and skill as the building garrison
+14. With Unlimited Ammo on, each crewed turret and vehicle replenishes its ammo after every shot, as the [Unlimited Ammo](unlimited-ammo.md) module does
 
 ## Deferred Spawning
 
@@ -83,6 +90,8 @@ Use one Garrison Area per defended location. Do not layer garrison modules over 
 
 ## Tips
 
+- Place empty static weapons and vehicles inside the area to have them crewed
+- Turn off the three crew options to garrison buildings only
 - Place module centre in areas with dense buildings
 - Keep Max Units reasonable (40-60) for performance
 - Synchronise a trigger to defer spawning and reduce mission startup load

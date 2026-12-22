@@ -31,6 +31,9 @@ _codeOnSpawnGroup = _logic getVariable ["codeOnSpawnGroup",""];
 _minUnitsPerBuilding = _logic getVariable ["minUnitsPerBuilding", 4];
 _maxUnitsPerBuilding = _logic getVariable ["maxUnitsPerBuilding", 10];
 _minPositionDistance = _logic getVariable ["minPositionDistance", 3];
+_crewStatics = _logic getVariable ["crewStaticTurrets", true];
+_crewVehicles = _logic getVariable ["crewVehicles", true];
+_crewUnlimitedAmmo = _logic getVariable ["crewUnlimitedAmmo", true];
 
 // Build array of available squads as [classnames, skill] pairs
 _troopsArrays = [];
@@ -62,5 +65,8 @@ if (count _syncedTrigger > 0) then {
   reaperCrew_reinforcements_side,
   _minUnitsPerBuilding,
   _maxUnitsPerBuilding,
-  _minPositionDistance
+  _minPositionDistance,
+  _crewStatics,
+  _crewVehicles,
+  _crewUnlimitedAmmo
 ] call reapercrew_ai_mechanics_fnc_activateGarrisonModule;

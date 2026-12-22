@@ -1,9 +1,6 @@
 /*
 * Author: Xeenenta
 * Applies unlimited ammo to all vehicles synchronised to this module.
-* The Fired EH runs where the vehicle is local and setVehicleAmmo has
-* local effect, so the EH is added on all machines via remoteExec with
-* JIP to handle locality transfers.
 *
 * Arguments:
 * 0: Logic <LOGIC>
@@ -29,11 +26,6 @@ _syncedVehicles = synchronizedObjects _logic;
 
 {
 	if (_x isKindOf "AllVehicles" && !(_x isKindOf "Man")) then {
-		[_x, {
-			params ["_vehicle"];
-			_vehicle addEventHandler ["Fired", {
-				(_this select 0) setVehicleAmmo 1;
-			}];
-		}] remoteExec ["call", 0, _x];
+		[_x] call reapercrew_ai_mechanics_fnc_applyUnlimitedAmmo;
 	};
 } forEach _syncedVehicles;

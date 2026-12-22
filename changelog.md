@@ -4,6 +4,10 @@
 
 ### Added
 - **PLAYER MANAGEMENT:** Purge Loadout button in the ACE and vanilla arsenals when opened from Eden or Zeus. After confirmation it removes all gear, weapons and insignia, leaving the face unchanged. Arsenals opened by players do not show it
+- **AI MECHANICS:** Garrison Area crews the main gunner seat of static weapons and armed vehicles in its area, with optional unlimited ammo. New options Crew Static Turrets, Crew Vehicles and Unlimited Ammo are on by default, so existing Garrison Areas crew turrets and vehicles inside them. Turret gunners do not count towards Max Units
+
+### Changed
+- **AI MECHANICS:** Garrison Area considers every building with positions inside its drawn area, including at the ends and corners of long or rotated areas, and counts each position towards the building it belongs to. Buildings nearest the module fill first when Max Units is reached
 
 # Version 6.4.2
 

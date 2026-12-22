@@ -12,18 +12,21 @@
 * 6: Min Units Per Building <NUMBER>
 * 7: Max Units Per Building <NUMBER>
 * 8: Min Position Distance <NUMBER>
+* 9: Crew Static Turrets <BOOL>
+* 10: Crew Vehicles <BOOL>
+* 11: Unlimited Ammo <BOOL>
 *
 * Return Value:
 * None
 *
 * Example:
-* [50, _logic, [50,50,0,false,-1], [], "true", east, 4, 10, 3] call reapercrew_ai_mechanics_fnc_activateGarrisonModule
+* [50, _logic, [50,50,0,false,-1], [], "true", east, 4, 10, 3, true, true, true] call reapercrew_ai_mechanics_fnc_activateGarrisonModule
 *
 * Public: No
 */
 
 // Variables
-params ["_maxCount", "_logic", "_logicAreaData", "_troopArrays", "_codeOnSpawn", "_groupSide", "_minPerBuilding", "_maxPerBuilding", "_minDistance"];
+params ["_maxCount", "_logic", "_logicAreaData", "_troopArrays", "_codeOnSpawn", "_groupSide", "_minPerBuilding", "_maxPerBuilding", "_minDistance", "_crewStatics", "_crewVehicles", "_unlimitedAmmo"];
 
 // Extract Position data
 _logicPosition = getPos _logic;
@@ -36,41 +39,27 @@ _logicRadiusC = _logicAreaData select 4;
 
 _logicPosition3D = [(getPos _logic), _logicRadiusA, _logicRadiusB, _logicAngle, _logicIsRectangle, _logicRadiusC];
 
-// Get a list of buildings with both radius
-_buildingsData = [];
+// One search wide enough to reach the corners of the area
+_searchRadius = sqrt ((_logicRadiusA ^ 2) + (_logicRadiusB ^ 2));
+_buildings = [_logicPosition, _searchRadius, false, false] call lambs_main_fnc_findBuildings;
 
+// Positions inside the area, one entry per building
+_buildingPositions = [];
 {
-
-	_buildingsData = [_logicPosition, _x, true, false] call lambs_main_fnc_findBuildings;
-	_buildingsData = _buildingsData select { (random 1 > 0.5) || {lineIntersects [AGLToASL _x, (AGLToASL _x) vectorAdd [0, 0, 6]]}};
-	if (_logicPosition3D isNotEqualTo []) then {
-		_buildingsData = _buildingsData select { _x inArea _logicPosition3D };
+	_positions = (_x buildingPos -1) select {_x inArea _logicPosition3D};
+	_positions = _positions select { (random 1 > 0.5) || {lineIntersects [AGLToASL _x, (AGLToASL _x) vectorAdd [0, 0, 6]]}};
+	if (_positions isNotEqualTo []) then {
+		_buildingPositions pushBack _positions;
 	};
+} forEach _buildings;
 
-} forEach [_logicRadiusA, _logicRadiusB];
-
-// Filter for unique values
-_buildingsListUnique = [];
-{
-	_buildingsListUnique pushBackUnique _x;
-} forEach _buildingsData;
-
-// Group positions by their parent building
-_buildingMap = createHashMap;
-{
-	_pos = _x;
-	_building = nearestBuilding _pos;
-	_key = str _building;
-	_existing = _buildingMap getOrDefault [_key, []];
-	_existing pushBack _pos;
-	_buildingMap set [_key, _existing];
-} forEach _buildingsListUnique;
+[format ["Garrison: %1 buildings found, %2 with positions in the area", count _buildings, count _buildingPositions]] call reapercrew_common_fnc_remoteLog;
 
 // Apply per-building filtering
 _buildingGroups = [];
 _totalUnits = 0;
 {
-	_positions = _y;
+	_positions = _x;
 
 	// Filter positions that are too close together within this building
 	_spacedPositions = [];
@@ -113,7 +102,7 @@ _totalUnits = 0;
 	if (_totalUnits >= _maxCount) then {
 		break;
 	};
-} forEach _buildingMap;
+} forEach _buildingPositions;
 
 // Call spawn script for each building, distributing across headless clients. Dispatches are
 // staggered so a mid-mission activation doesn't spawn every group in one frame and cause jitter.
@@ -121,3 +110,39 @@ _totalUnits = 0;
 	[[_logicPosition, _x, _troopArrays, _codeOnSpawn, _groupSide], "reapercrew_ai_mechanics_fnc_remoteGarrisonSpawn"] call reapercrew_common_fnc_executeDistributed;
 	sleep 3;
 } forEach _buildingGroups;
+
+// Crew the main gunner seat of static weapons and armed vehicles in the area
+if (_crewStatics || _crewVehicles) then {
+	_types = [];
+	if (_crewStatics) then {_types pushBack "StaticWeapon"};
+	if (_crewVehicles) then {_types append ["LandVehicle", "Air", "Ship"]};
+
+	_hasFreeArmedGunner = {
+		params ["_veh"];
+		(fullCrew [_veh, "gunner", true]) findIf {
+			_x params ["_unit", "", "", "_path"];
+			isNull _unit && {((_veh weaponsTurret _path) findIf {
+				!(_x isKindOf ["CarHorn", configFile >> "CfgWeapons"]) && {!(_x isKindOf ["SmokeLauncher", configFile >> "CfgWeapons"])}
+			}) > -1}
+		} > -1
+	};
+
+	_crewTargets = (nearestObjects [_logicPosition, _types, _searchRadius]) select {
+		alive _x
+		&& {_x inArea _logicPosition3D}
+		&& {_crewStatics || {!(_x isKindOf "StaticWeapon")}}
+		&& {_crewVehicles || {_x isKindOf "StaticWeapon"}}
+		&& {!(_x isKindOf "Man")}
+		&& {[_x] call _hasFreeArmedGunner}
+	};
+
+	[format ["Garrison: %1 turrets and vehicles to crew", count _crewTargets]] call reapercrew_common_fnc_remoteLog;
+
+	{
+		if (_unlimitedAmmo) then {
+			[_x] call reapercrew_ai_mechanics_fnc_applyUnlimitedAmmo;
+		};
+		[[_x, _troopArrays, _codeOnSpawn, _groupSide], "reapercrew_ai_mechanics_fnc_remoteGarrisonCrewSpawn"] call reapercrew_common_fnc_executeDistributed;
+		sleep 3;
+	} forEach _crewTargets;
+};
