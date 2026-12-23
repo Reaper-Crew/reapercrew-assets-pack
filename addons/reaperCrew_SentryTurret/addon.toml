@@ -1,0 +1,3 @@
+[files]
+# Texture sources repeated in case this list replaces the project one.
+exclude = ["*.png", "*.tga", "*.psd", "*.spp"]

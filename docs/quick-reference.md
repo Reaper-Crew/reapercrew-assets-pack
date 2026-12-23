@@ -338,7 +338,7 @@ myMissionVariable
 - [AI Common](systems/ai/ai-common.md): Faction and unit pool configuration
 - [AI Mechanics](systems/ai/ai-mechanics.md): Overview with links to [Garrison](systems/ai/garrison.md), [Patrol](systems/ai/patrol.md), [Suppress](systems/ai/suppress-position.md), [Convoy](systems/ai/convoy.md), [Unlimited Ammo](systems/ai/unlimited-ammo.md), [Surrender Area](systems/ai/surrender-area.md)
 - [Ambience](systems/ambience/ambience-system.md): Ambient CAS strikes
-- [Mission Mechanics](systems/mission-mechanics/mission-mechanics-system.md): Interaction Objectives, Timed Tasks
+- [Mission Mechanics](systems/mission-mechanics/mission-mechanics-system.md): Interaction Objectives, Timed Tasks, [Sentry Turret](systems/mission-mechanics/sentry-turret.md)
 - [Reinforcements](systems/reinforcements/reinforcements-system.md): Overview with links to [Spawnpoints](systems/reinforcements/spawnpoints.md), [Foot Mobile](systems/reinforcements/foot-mobile.md), [Motorised](systems/reinforcements/motorised.md), [Helicopter](systems/reinforcements/helicopter.md), [Marine](systems/reinforcements/marine.md), [Streamer](systems/reinforcements/streamer.md), [Marauding](systems/reinforcements/marauding.md)
 - [Logistics](systems/logistics/logistics-system.md): Resupply and delivery
 - [Player Management](systems/player/player-management.md): Loadouts and ACRE
