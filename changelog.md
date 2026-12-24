@@ -5,11 +5,12 @@
 ### Added
 - **COMMON:** Reaper-1-0, Reaper-2-0 to 2-4 and Sunray marker colours. Reaper-2-1 to 2-4 are darker shades of Reaper-1-1 to 1-4
 - **PLAYER MANAGEMENT:** Purge Loadout button in the ACE and vanilla arsenals when opened from Eden or Zeus. After confirmation it removes all gear, weapons and insignia, leaving the face unchanged. Arsenals opened by players do not show it
-- **SENTRY TURRET:** Deployable sentry turret (`reaperCrew_SentryTurret_Item`): an inventory item placed with ACE, with a preview of where it will stand and a 5 second placement, that engages the placing player's enemies out to 1500 m with a six-barrel 7.62 mm minigun. It carries 1000 rounds, keeps its remaining rounds when picked up and can be rearmed with ACE from a vehicle ammo source. UAV terminals cannot connect to it, and it leaves a scrap pile when destroyed. BLUFOR, OPFOR and Independent versions (`reaperCrew_SentryTurret_B`, `_O`, `_I`) can also be placed in Eden and Zeus under each side's Turrets. After 30 seconds without contact it sweeps 60 degrees either side of its front with a searching beep, with tones for target acquired and return to standby. Screens on its back show the rounds remaining and its status
+- **SENTRY TURRET:** Deployable 7.62 mm sentry turret (`reaperCrew_SentryTurret_Item`), placed and picked up with ACE. It engages the placing player's enemies out to 1500 m, carries 1000 rounds and can be rearmed from a vehicle ammo source. BLUFOR, OPFOR and Independent versions can be placed in Eden and Zeus
 - **AI MECHANICS:** Garrison Area crews the main gunner seat of static weapons and armed vehicles in its area, with optional unlimited ammo. New options Crew Static Turrets, Crew Vehicles and Unlimited Ammo are on by default, so existing Garrison Areas crew turrets and vehicles inside them. Turret gunners do not count towards Max Units
 
 ### Changed
 - **COMMON:** Reaper-1-1 to 1-4 marker colours renamed to `reaperCrew_ColorReaper1_1` to `reaperCrew_ColorReaper1_4`
+- **LOGISTICS:** Resupply Point module renamed to Crate Spawner, Vehicle Resupply Spawn module to Friendly Vehicle Spawnpoint, and Respawn Vehicle module and its settings category to Magic Truck. Classnames and setting names are unchanged, so existing missions are unaffected
 - **AI MECHANICS:** Garrison Area considers every building with positions inside its drawn area, including at the ends and corners of long or rotated areas, and counts each position towards the building it belongs to. Buildings nearest the module fill first when Max Units is reached
 
 # Version 6.4.2

@@ -8,7 +8,7 @@ The logistical system is our in-house system for spawning resupply crates and ot
 
 Place an object to use as the resupply point. Any object works, but we prefer a single cargo container, since it looks the part and takes up little space.
 
-Next, go to `Systems (F5) > Modules > Reaper Crew - Logistics > Resupply Point` and place the module next to the cargo container.
+Next, go to `Systems (F5) > Modules > Reaper Crew - Logistics > Crate Spawner` and place the module next to the cargo container.
 
 Then synchronise the module to the cargo container.
 

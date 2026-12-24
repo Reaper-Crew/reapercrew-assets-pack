@@ -53,5 +53,5 @@
 ["reaperCrew_vehicleResupplyDeliveryGroups", "EDITBOX", ["Permitted Groups", "A comma seperated list of all callsigns that are allowed to request new vehicles"], ["Reaper Crew - Logistics", "Vehicle Delivery"], "Zero"] call cba_settings_fnc_init;
 
 // Resupply Vehicle
-["reaperCrew_respawnVehicleRefreshSupplies", "CHECKBOX", ["Refresh Supplies", "Should supplies be refreshed in the respawn vehicle?"], ["Reaper Crew - Logistics", "Respawn Vehicle"], true] call cba_settings_fnc_init;
-["reaperCrew_respawnVehicleRefreshSuppliesFrequency", "SLIDER",   ["Refresh Supplies Frequency (Minutes)",   "How often should supplies be refreshed?"], ["Reaper Crew - Logistics", "Respawn Vehicle"], [30, 120, 30, 0]] call cba_settings_fnc_init;
+["reaperCrew_respawnVehicleRefreshSupplies", "CHECKBOX", ["Refresh Supplies", "Should supplies be refreshed in the Magic Truck?"], ["Reaper Crew - Logistics", "Magic Truck"], true] call cba_settings_fnc_init;
+["reaperCrew_respawnVehicleRefreshSuppliesFrequency", "SLIDER",   ["Refresh Supplies Frequency (Minutes)",   "How often should supplies be refreshed?"], ["Reaper Crew - Logistics", "Magic Truck"], [30, 120, 30, 0]] call cba_settings_fnc_init;

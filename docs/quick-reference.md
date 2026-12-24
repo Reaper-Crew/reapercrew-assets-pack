@@ -152,10 +152,10 @@ Before starting, configure these in `Options > Addon Options`:
 
 ## Logistics Quick Setup
 
-### Resupply Point
+### Crate Spawner
 
 1. Place cargo container (any object)
-2. Place **Resupply Point** module
+2. Place **Crate Spawner** module
 3. Synchronise module → object
 4. Configure crate contents in CBA Settings
 
@@ -163,7 +163,7 @@ Crates are moved with ACE dragging (only the medical crate can also be carried).
 
 ### Vehicle Delivery
 
-1. Place **Vehicle Spawnpoint** modules
+1. Place **Friendly Vehicle Spawnpoint** modules
 2. Configure deliverable vehicles in CBA Settings
 3. Configure permitted groups
 4. Players request via ACE Self-Interact > Equipment
@@ -171,7 +171,7 @@ Crates are moved with ACE dragging (only the medical crate can also be carried).
 ### Mobile Respawn
 
 1. Place vehicle (truck, APC, etc.)
-2. Place **Respawn Vehicle** module
+2. Place **Magic Truck** module
 3. Synchronise vehicle → module
 4. Enable supply refresh if desired
 
@@ -212,9 +212,9 @@ Crates are moved with ACE dragging (only the medical crate can also be carried).
 | Ambience | Ambient CAS | `reaperCrew_moduleAmbientCAS` |
 | Mission Mechanics | Interaction Objective | `reaperCrew_moduleInteractionObjective` |
 | Mission Mechanics | Timed Task | `reaperCrew_moduleTimedTask` |
-| Logistics | Resupply Point | `reaperCrew_moduleResupplyPoint` |
-| Logistics | Vehicle Spawnpoint | `reaperCrew_moduleResupplyVehicleSpawnpoint` |
-| Logistics | Respawn Vehicle | `reaperCrew_moduleRespawnVehicle` |
+| Logistics | Crate Spawner | `reaperCrew_moduleResupplyPoint` |
+| Logistics | Friendly Vehicle Spawnpoint | `reaperCrew_moduleResupplyVehicleSpawnpoint` |
+| Logistics | Magic Truck | `reaperCrew_moduleRespawnVehicle` |
 | Player | Disarm All | `reaperCrew_moduleDisarmPlayers` |
 | Player | Save Loadout | `reaperCrew_moduleSavePlayerLoadout` |
 | Player | Fix Fatigue | `reaperCrew_moduleFixFatigue` |
@@ -268,7 +268,7 @@ Spawnpoints can also be made **Capturable** (permanently disabled once a player 
 
 ### Vehicle Delivery Fails
 1. Verify group is in permitted list
-2. Check Vehicle Spawnpoint modules exist
+2. Check Friendly Vehicle Spawnpoint modules exist
 3. Confirm vehicle classnames are valid
 
 ---
@@ -310,7 +310,7 @@ myMissionVariable
 ### Assault Mission
 1. Set up Garrison modules at objective
 2. Configure Reinforcements with Infantry + Motorised
-3. Place Resupply Point at player start
+3. Place Crate Spawner at player start
 4. (Optional) Add Marauding Vehicles for flanking threat
 
 ### Defence Mission
@@ -326,9 +326,9 @@ myMissionVariable
 4. Add Reinforcements to respond to contact
 
 ### Supply Operation
-1. Place Resupply Point at main base
+1. Place Crate Spawner at main base
 2. Configure Vehicle Delivery for logistics
-3. Set up Respawn Vehicle as mobile FOB
+3. Set up Magic Truck as mobile FOB
 4. Add light enemy presence with Marauding modules
 
 ---

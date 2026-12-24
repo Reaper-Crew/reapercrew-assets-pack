@@ -85,7 +85,7 @@ class CfgVehicles
 	class reaperCrew_module_base;
 	class reaperCrew_moduleResupplyPoint: reaperCrew_module_base
 	{
-		displayName = "Resupply Point";
+		displayName = "Crate Spawner";
 		function = "reapercrew_logistics_fnc_logisticsModuleInit";
 		category = "reaperCrew_ModulesLogistics";
 		scope = 2;
@@ -96,7 +96,7 @@ class CfgVehicles
 	};
 	class reaperCrew_moduleRespawnVehicle: reaperCrew_module_base
 	{
-		displayName = "Respawn Vehicle";
+		displayName = "Magic Truck";
 		function = "reapercrew_logistics_fnc_logisticsRespawnVehicleInitServer";
 		category = "reaperCrew_ModulesLogistics";
 		scope = 2;
@@ -107,7 +107,7 @@ class CfgVehicles
 	};
 	class reaperCrew_moduleResupplyVehicleSpawnpoint: reaperCrew_module_base
 	{
-		displayName = "Vehicle Resupply Spawn";
+		displayName = "Friendly Vehicle Spawnpoint";
 		category = "reaperCrew_ModulesLogistics";
 		scope = 2;
 	};

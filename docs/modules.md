@@ -60,9 +60,9 @@ All four spawnpoint types share these attributes: Additional Condition, Inner Zo
 
 | Module | Classname | Purpose |
 |--------|-----------|---------|
-| Resupply Point | `reaperCrew_moduleResupplyPoint` | Crate requests at a synced object |
-| Respawn Vehicle | `reaperCrew_moduleRespawnVehicle` | Marks a synced vehicle as a mobile respawn |
-| Vehicle Resupply Spawn | `reaperCrew_moduleResupplyVehicleSpawnpoint` | Spawn location for delivered vehicles |
+| Crate Spawner | `reaperCrew_moduleResupplyPoint` | Crate requests at a synced object |
+| Magic Truck | `reaperCrew_moduleRespawnVehicle` | Marks a synced vehicle as a mobile respawn |
+| Friendly Vehicle Spawnpoint | `reaperCrew_moduleResupplyVehicleSpawnpoint` | Spawn location for delivered vehicles |
 
 ## Reaper Crew - Players
 

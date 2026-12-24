@@ -50,7 +50,7 @@ The Reaper Crew Assets Pack is a collection of systems, modules and assets for A
 
 ### Support Systems
 
-- [Logistics](docs/systems/logistics/logistics-system.md): resupply points, vehicle delivery and respawn vehicles
+- [Logistics](docs/systems/logistics/logistics-system.md): crate spawners, vehicle delivery and the Magic Truck
 - [Player Management](docs/systems/player/player-management.md): loadouts, ACRE and player utilities
 
 ### Development

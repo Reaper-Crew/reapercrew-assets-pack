@@ -6,25 +6,25 @@ The Logistics System handles resupply, vehicle delivery and mobile respawn. It s
 
 ## Quick Start
 
-1. Place a Resupply Point module from Eden Editor
+1. Place a Crate Spawner module from Eden Editor
 2. Synchronise the module to any object (cargo container recommended)
 3. Configure crate contents in CBA Settings (`Options > Addon Options > Reaper Crew - Logistics`)
 4. Save settings in the **Mission** tab
 
 ---
 
-## Resupply Point Module
+## Crate Spawner Module
 
 | Editor Name | Classname |
 |-------------|-----------|
-| Resupply Point | `reaperCrew_moduleResupplyPoint` |
+| Crate Spawner | `reaperCrew_moduleResupplyPoint` |
 
-The Resupply Point module lets players spawn supply crates on demand.
+The Crate Spawner module lets players spawn supply crates on demand.
 
 ### Setup
 
 1. Place any object to serve as the resupply hub (cargo containers work well)
-2. Place the **Resupply Point** module (`Systems (F5) > Modules > Reaper Crew - Logistics`)
+2. Place the **Crate Spawner** module (`Systems (F5) > Modules > Reaper Crew - Logistics`)
 3. Synchronise the module to your object (or attach in Zeus)
 
 ### Available Crate Types
@@ -127,13 +127,13 @@ The Vehicle Delivery system lets authorised players request replacement vehicles
 
 | Editor Name | Classname |
 |-------------|-----------|
-| Vehicle Spawnpoint | `reaperCrew_moduleResupplyVehicleSpawnpoint` |
+| Friendly Vehicle Spawnpoint | `reaperCrew_moduleResupplyVehicleSpawnpoint` |
 
 Marks where delivery vehicles spawn.
 
 ### Setup
 
-1. Place **Vehicle Spawnpoint** modules at suitable spawn locations
+1. Place **Friendly Vehicle Spawnpoint** modules at suitable spawn locations
 2. Configure deliverable vehicles in CBA Settings
 3. Configure permitted groups in CBA Settings
 
@@ -197,32 +197,32 @@ reaperCrew_vehicleDelivery_onVehicleCreated = {};
 ### Troubleshooting
 
 - Check player's group is in permitted groups list
-- Verify Vehicle Spawnpoint modules are placed
+- Verify Friendly Vehicle Spawnpoint modules are placed
 - Confirm vehicle classnames are valid
 
 ---
 
-## Respawn Vehicle Module
+## Magic Truck Module
 
 ### Overview
 
-The Respawn Vehicle system is a mobile FOB. Players respawn directly into a designated vehicle, which can also be recalled to a chosen location.
+The Magic Truck system is a mobile FOB. Players respawn directly into a designated vehicle, which can also be recalled to a chosen location.
 
 | Editor Name | Classname |
 |-------------|-----------|
-| Respawn Vehicle | `reaperCrew_moduleRespawnVehicle` |
+| Magic Truck | `reaperCrew_moduleRespawnVehicle` |
 
 ### Setup
 
 1. Place a vehicle to serve as the respawn point
-2. Place the **Respawn Vehicle** module
+2. Place the **Magic Truck** module
 3. Synchronise the vehicle to the module
 4. (Optional) Enable supply refresh in CBA Settings
 
 ### Features
 
 **Player Respawn:**
-- Respawning players are moved into a cargo seat of the respawn vehicle. If no cargo seat is free, they stay at the respawn point
+- Respawning players are moved into a cargo seat of the Magic Truck. If no cargo seat is free, they stay at the respawn point
 - 2-second delay after respawn before teleport
 
 **Supply Refresh:**
@@ -231,7 +231,7 @@ The Respawn Vehicle system is a mobile FOB. Players respawn directly into a desi
 - Refills both small arms and medical supplies
 
 **Vehicle Recall:**
-- Players can call the respawn vehicle to them
+- Players can call the Magic Truck to them
 - ACE Self-Interact > Call HQ Vehicle
 - AI driver delivers vehicle to selected map location, then driver and its temporary group are removed
 - Calling the vehicle while it has a driver replaces that driver with a new one
@@ -348,7 +348,7 @@ if (_groupID in _permitted) then {
 ### Manually Trigger Supply Refresh
 
 ```sqf
-// Server-side: Refresh respawn vehicle supplies
+// Server-side: Refresh Magic Truck supplies
 _vehicle = missionNamespace getVariable ["reaperCrew_respawn_vehicle", objNull];
 if (!isNull _vehicle) then {
     [_vehicle] call reapercrew_logistics_fnc_logisticsInitCrateSmallArms;
